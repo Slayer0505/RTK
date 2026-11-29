@@ -183,6 +183,22 @@ module.exports = function register(socket, ctx) {
     ];
     if (!allowedKeys.includes(key)) return;
 
+    // Security-critical, auth, connectivity, privacy, secret, and pre-auth copy
+    // settings are restricted strictly to the workspace administrator (not manage_server mods).
+    const adminOnlyKeys = [
+      'session_duration_days', 'registration_token_enabled', 'invites_bypass_registration_token',
+      'registration_captcha_enabled', 'turnstile_site_key', 'turnstile_secret_key',
+      'registration_rate_limit_enabled', 'registration_rate_limit_per_hour',
+      'admin_password_reset_enabled', 'guests_enabled', 'guests_allow_voice', 'guest_channels',
+      'referrer_policy', 'media_proxy_enabled', 'fcm_enabled', 'fcm_hide_content',
+      'stun_urls', 'turn_url', 'turn_username', 'turn_password', 'voice_ice_disabled',
+      'giphy_api_key', 'klipy_api_key', 'tenor_api_key', 'automod_log_channel',
+      'custom_tos', 'login_message', 'login_show_icon', 'login_show_banner'
+    ];
+    if (adminOnlyKeys.includes(key) && !socket.user.isAdmin) {
+      return socket.emit('error-msg', 'Only the workspace administrator can change this security setting.');
+    }
+
     if (key === 'deleted_retention_days') {
       const n = parseInt(value, 10);
       if (!Number.isInteger(n) || n < 1 || n > 3650 || String(n) !== String(value).trim()) return;
@@ -438,6 +454,14 @@ module.exports = function register(socket, ctx) {
     if (key === 'login_css') {
       if (!socket.user.isAdmin) return socket.emit('error-msg', 'Only the server admin can change the login page CSS.');
       if (value.length > 20000) return socket.emit('error-msg', 'The login page CSS can be up to 20,000 characters.');
+      // Strip dangerous CSS constructs (external @import/url exfiltration, legacy script expressions, tag breakout)
+      value = value
+        .replace(/<\/style/gi, '')
+        .replace(/@import\b[^;]*(;|$)/gi, '')
+        .replace(/expression\s*\(/gi, '/* blocked */(')
+        .replace(/behavior\s*:/gi, '/* blocked */:')
+        .replace(/-moz-binding\s*:/gi, '/* blocked */:')
+        .replace(/url\s*\(\s*(['"]?)(?!\/uploads\/[\w\-.]+\1)[^)]*\)/gi, 'url()');
     }
     if (key === 'server_code') return; // managed via generate/rotate events
     if (key === 'server_banner') { if (value && !isValidUploadPath(value)) return; }

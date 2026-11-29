@@ -119,18 +119,24 @@
   // the form. The CSS goes in as text, never markup, so it cannot add tags.
   function applyLoginBranding(d) {
     const skipCss = new URLSearchParams(location.search).has('nocss');
+    const safeUpload = /^\/uploads\/[\w\-.]+$/;
     const logo = document.getElementById('auth-server-logo');
-    if (logo && d.login_logo) { logo.src = d.login_logo; logo.hidden = false; }
+    if (logo && d.login_logo && safeUpload.test(d.login_logo)) { logo.src = d.login_logo; logo.hidden = false; }
     const msg = document.getElementById('auth-login-message');
     if (msg && d.login_message) { msg.textContent = d.login_message; msg.hidden = false; }
-    if (d.login_background && /^\/uploads\//.test(d.login_background)) {
+    if (d.login_background && safeUpload.test(d.login_background)) {
       document.body.classList.add('auth-has-background');
-      document.body.style.setProperty('--auth-background', `url("${d.login_background.replace(/["\\]/g, '')}")`);
+      document.body.style.setProperty('--auth-background', `url("${d.login_background}")`);
     }
     if (d.login_css && !skipCss) {
       const style = document.createElement('style');
       style.id = 'login-custom-css';
-      style.textContent = d.login_css;
+      style.textContent = String(d.login_css)
+        .replace(/@import\b[^;]*(;|$)/gi, '')
+        .replace(/expression\s*\(/gi, '/* blocked */(')
+        .replace(/behavior\s*:/gi, '/* blocked */:')
+        .replace(/-moz-binding\s*:/gi, '/* blocked */:')
+        .replace(/url\s*\(\s*(['"]?)(?!\/uploads\/[\w\-.]+\1)[^)]*\)/gi, 'url()');
       document.head.appendChild(style);
     }
   }

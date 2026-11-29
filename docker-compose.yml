@@ -8,9 +8,8 @@
 
 services:
   haven:
-    image: ghcr.io/ancsemi/haven:latest
-    # build: .                    # Uncomment to build from source instead of using the pre-built image
-    container_name: haven
+    build: .
+    container_name: rklick-workspace
     ports:
       - "${PORT:-3000}:${PORT:-3000}"    # Main HTTPS port
       - "${REDIRECT_PORT:-3001}:${REDIRECT_PORT:-3001}"  # HTTP → HTTPS redirect

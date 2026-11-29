@@ -77,10 +77,19 @@ export default {
     // Admin preview
     const preview = document.getElementById('server-icon-preview');
     if (preview) {
-      if (icon) {
-        preview.innerHTML = `<img src="${icon}" alt="${t('media.server_icon_alt')}">`;
+      preview.textContent = '';
+      if (icon && /^\/uploads\/[\w\-.]+$/.test(icon)) {
+        const img = document.createElement('img');
+        img.src = icon;
+        img.alt = t('media.server_icon_alt');
+        preview.appendChild(img);
       } else {
-        preview.innerHTML = '<span class="server-icon-text">⬡</span>';
+        const span = document.createElement('span');
+        span.className = 'server-icon-text';
+        span.style.color = '#4c6ef5';
+        span.style.fontWeight = '800';
+        span.textContent = '❯';
+        preview.appendChild(span);
       }
     }
 
