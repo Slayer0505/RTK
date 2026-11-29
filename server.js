@@ -3657,9 +3657,9 @@ function onListening() {
   const row = (label, value) => `║  ${label.padEnd(9)}${String(value).padEnd(31)}║`;
   console.log(`
 ╔══════════════════════════════════════════╗
-║       🏠  HAVEN is running               ║
+║       ❯  RKlick Workspace is running     ║
 ╠══════════════════════════════════════════╣
-${row('Name:', process.env.SERVER_NAME || 'Haven')}
+${row('Name:', process.env.SERVER_NAME || 'RKlick Workspace')}
 ${row('Local:', `${protocol}://localhost:${PORT}`)}
 ${row('Network:', networkLine)}
 ${row('Admin:', process.env.ADMIN_USERNAME || 'admin')}

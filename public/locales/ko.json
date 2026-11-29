@@ -6,7 +6,7 @@
     "direction": "ltr"
   },
   "auth": {
-    "page_title": "Haven | 로그인",
+    "page_title": "RKlick Workspace | 로그인",
     "tagline": "프라이빗 채팅, 규칙은 내가 정한다",
     "tabs": {
       "login": "로그인",
@@ -36,9 +36,9 @@
       "token_hint": "이 서버에서는 필수입니다. 토큰이 없다면 관리자에게 문의하세요."
     },
     "sso": {
-      "instruction": "다른 Haven 서버의 계정으로 가입합니다. 사용자 이름과 프로필 사진을 가져옵니다.",
-      "server_label": "내 Haven 서버",
-      "server_hint": "이미 계정이 있는 Haven 서버의 주소를 입력하세요",
+      "instruction": "다른 RKlick Workspace 서버의 계정으로 가입합니다. 사용자 이름과 프로필 사진을 가져옵니다.",
+      "server_label": "내 RKlick Workspace 서버",
+      "server_hint": "이미 계정이 있는 RKlick Workspace 서버의 주소를 입력하세요",
       "connect": "연결",
       "imported_from": "홈 서버에서 가져옴",
       "username_label": "이 서버에서 사용할 사용자 이름",
@@ -50,7 +50,7 @@
       "register": "계정 만들기",
       "back": "← 처음부터 다시",
       "unreachable": "홈 서버에 연결할 수 없습니다. 다시 시도하세요",
-      "enter_address": "Haven 서버 주소를 입력하세요",
+      "enter_address": "RKlick Workspace 서버 주소를 입력하세요",
       "waiting": "승인 대기 중…",
       "timeout": "SSO 승인 시간이 초과되었습니다. 다시 연결해 보세요",
       "failed": "SSO에 실패했습니다. 다시 시도하세요",
@@ -62,7 +62,7 @@
       "errors": {
         "cancelled": "로그인이 취소되었습니다.",
         "disabled": "이 서버에서는 SSO가 활성화되어 있지 않습니다.",
-        "no_account": "이 로그인에 연결된 Haven 계정이 없으며, 이 서버는 계정을 자동으로 만들지 않습니다.",
+        "no_account": "이 로그인에 연결된 RKlick Workspace 계정이 없으며, 이 서버는 계정을 자동으로 만들지 않습니다.",
         "banned": "이 계정은 이 서버에서 차단되었습니다.",
         "expired": "로그인 시간이 너무 오래 걸렸습니다. 다시 시도하세요.",
         "provider_unreachable": "SSO 제공자에 연결할 수 없습니다. 관리자에게 서버 설정을 확인해 달라고 요청하세요.",
@@ -83,7 +83,7 @@
     },
     "e2e_pass": {
       "title": "암호화 암호문 설정",
-      "desc": "개인 메시지는 나만 가진 키로 암호화됩니다. SSO로 로그인하면 Haven은 이 키를 보호할 비밀번호를 알 수 없으므로 암호문을 정해 주세요. 다른 기기에서도 다시 필요합니다.",
+      "desc": "개인 메시지는 나만 가진 키로 암호화됩니다. SSO로 로그인하면 RKlick Workspace은 이 키를 보호할 비밀번호를 알 수 없으므로 암호문을 정해 주세요. 다른 기기에서도 다시 필요합니다.",
       "label": "암호문",
       "hint": "최소 8자. 서버 관리자를 포함해 누구도 대신 재설정할 수 없습니다.",
       "confirm_label": "암호문 확인",
@@ -155,7 +155,7 @@
       "decline": "거부",
       "accept": "동의합니다",
       "modal_title_plain": "서비스 약관 및 책임 면제 동의서",
-      "default_terms": "── 기본 Haven 서비스 약관 ──"
+      "default_terms": "── 기본 RKlick Workspace 서비스 약관 ──"
     },
     "aria": {
       "show_password": "비밀번호 표시",
@@ -181,7 +181,7 @@
     }
   },
   "app": {
-    "brand": "HAVEN",
+    "brand": "RKLICK",
     "sidebar": {
       "servers": "서버",
       "join_channel": "채널 참여",
@@ -354,7 +354,7 @@
   },
   "toasts": {
     "roles_updated": "역할이 업데이트되었습니다",
-    "role_server_no_response": "서버에서 응답이 없습니다. 이전 버전의 Haven을 실행 중일 수 있습니다. 서버 파일을 업데이트하고 서버를 완전히 다시 시작한 뒤 다시 시도하세요.",
+    "role_server_no_response": "서버에서 응답이 없습니다. 이전 버전의 RKlick Workspace을 실행 중일 수 있습니다. 서버 파일을 업데이트하고 서버를 완전히 다시 시작한 뒤 다시 시도하세요.",
     "status_pending_reconnect": "다시 연결되면 상태가 업데이트됩니다",
     "channel_created": "채널 \"#{{name}}\"이(가) 생성되었습니다!\n코드: {{code}}",
     "channel_deleted": "채널이 삭제되었습니다",
@@ -398,8 +398,8 @@
     "popup_blocked": "팝업이 차단되었습니다. 브라우저 설정을 확인하세요",
     "upload_failed": "업로드에 실패했습니다",
     "upload_cancelled": "업로드가 취소되었습니다",
-    "privacy_gps_remains": "파일에 Haven이 제거하지 못한 GPS 데이터가 있습니다. 다시 시도하거나 GPS 데이터를 직접 제거하세요",
-    "privacy_failed": "Haven이 이 파일을 처리하지 못했습니다. 다시 시도하거나 다른 파일을 업로드하세요.",
+    "privacy_gps_remains": "파일에 RKlick Workspace이 제거하지 못한 GPS 데이터가 있습니다. 다시 시도하거나 GPS 데이터를 직접 제거하세요",
+    "privacy_failed": "RKlick Workspace이 이 파일을 처리하지 못했습니다. 다시 시도하거나 다른 파일을 업로드하세요.",
     "invalid_json_response": "서버의 응답이 올바르지 않습니다",
     "upload_failed_status": "업로드에 실패했습니다 ({{status}})",
     "upload_connection_failed": "업로드에 실패했습니다. 연결 상태를 확인하세요",
@@ -613,7 +613,7 @@
     "leave": "그룹 나가기",
     "name_placeholder": "그룹 이름 (선택 사항)",
     "search_people": "사람 검색",
-    "e2e_hint": "그룹 DM은 종단 간 암호화됩니다. 모든 사람이 그룹 DM을 지원하는 Haven 앱을 사용해야 하며, 각자 초대를 받고 수락하면 참여하게 됩니다.",
+    "e2e_hint": "그룹 DM은 종단 간 암호화됩니다. 모든 사람이 그룹 DM을 지원하는 RKlick Workspace 앱을 사용해야 하며, 각자 초대를 받고 수락하면 참여하게 됩니다.",
     "invite": "초대",
     "create": "그룹 만들기",
     "nobody": "추가할 사람이 없습니다. 채널이나 DM을 함께 사용하는 사람이 여기에 표시됩니다.",
@@ -636,7 +636,7 @@
     "member_removed": "{{name}}님을 그룹에서 제외했습니다",
     "leave_confirm": "{{group}}에서 나갈까요? 누군가 다시 초대하지 않으면 새 메시지를 읽을 수 없습니다.",
     "key_changed": "{{name}}님의 암호화 키가 변경되었습니다. 그룹 키를 다시 공유하기 전에 확인하세요.",
-    "no_key": "🔒 다른 그룹 멤버가 Haven을 열어 키를 공유하기를 기다리는 중입니다",
+    "no_key": "🔒 다른 그룹 멤버가 RKlick Workspace을 열어 키를 공유하기를 기다리는 중입니다",
     "before_join": "🔒 참여하기 전(또는 암호화 키를 재설정하기 전)에 보낸 메시지라 여기서 열 수 없습니다",
     "cannot_verify": "⚠️ 이 메시지는 확인할 수 없어 표시되지 않았습니다",
     "already_exists": "이미 이 사람들과 함께하는 그룹이 있습니다: {{name}}",
@@ -804,7 +804,7 @@
     "muted_for": "{{minutes}}분 동안 더 뮤트 상태입니다"
   },
   "welcome": {
-    "title": "Haven에 오신 것을 환영합니다",
+    "title": "RKlick Workspace에 오신 것을 환영합니다",
     "subtitle": "친구에게 받은 코드로 채널에 참가하거나,\n관리자라면 채널을 만드세요."
   },
   "header": {
@@ -832,7 +832,7 @@
     "search_placeholder": "검색... from:user in:#channel has:image",
     "update_text": "업데이트 v{{version}}",
     "update_available": "업데이트 가능",
-    "update_title": "Haven v{{remote}}을(를) 사용할 수 있습니다 (현재 v{{local}}). 클릭하여 확인하세요.",
+    "update_title": "RKlick Workspace v{{remote}}을(를) 사용할 수 있습니다 (현재 v{{local}}). 클릭하여 확인하세요.",
     "get_desktop_app": "데스크톱 앱 받기",
     "android_beta": "Android 앱",
     "results": "결과",
@@ -1046,12 +1046,12 @@
     "activity_open_steam": "Steam 상점에서 이 게임 열기",
     "camera_on": "카메라 켜짐",
     "connections": {
-      "lastfm_blurb": "내가 듣는 음악을 기록해 주는 무료 서비스입니다. Spotify, YouTube Music, Apple Music, Navidrome 등에 연결하면 Haven에서 내 음악을 표시할 수 있습니다.",
+      "lastfm_blurb": "내가 듣는 음악을 기록해 주는 무료 서비스입니다. Spotify, YouTube Music, Apple Music, Navidrome 등에 연결하면 RKlick Workspace에서 내 음악을 표시할 수 있습니다.",
       "lastfm_username": "Last.fm 사용자 이름",
-      "lastfm_note": "처음이신가요? <b>last.fm</b>에서 무료로 가입한 다음, 재생하는 음악을 알 수 있도록 <b>scrobbling</b>을 켜세요:<br>• <b>Spotify</b>: last.fm → Settings → Applications에서 Spotify를 연결하세요. 설치가 필요 없습니다.<br>• <b>YouTube Music, Apple Music, Tidal</b>: 무료 <b>Web Scrobbler</b> 브라우저 확장 프로그램을 설치하세요.<br>• <b>Navidrome, Plex, Jellyfin</b>: 해당 서버 자체 설정에서 Last.fm scrobbling을 켜세요.<br>scrobbling을 설정하지 않으면 Haven에 아무것도 표시되지 않습니다.",
+      "lastfm_note": "처음이신가요? <b>last.fm</b>에서 무료로 가입한 다음, 재생하는 음악을 알 수 있도록 <b>scrobbling</b>을 켜세요:<br>• <b>Spotify</b>: last.fm → Settings → Applications에서 Spotify를 연결하세요. 설치가 필요 없습니다.<br>• <b>YouTube Music, Apple Music, Tidal</b>: 무료 <b>Web Scrobbler</b> 브라우저 확장 프로그램을 설치하세요.<br>• <b>Navidrome, Plex, Jellyfin</b>: 해당 서버 자체 설정에서 Last.fm scrobbling을 켜세요.<br>scrobbling을 설정하지 않으면 RKlick Workspace에 아무것도 표시되지 않습니다.",
       "lastfm_help": "Last.fm API 키 받기",
-      "lastfm_step_1": "Last.fm 계정으로 로그인하고 짧은 양식을 작성하세요 (이름은 \"Haven\"으로 하고, 나머지 항목은 아무거나 입력해도 됩니다).",
-      "lastfm_step_2": "표시되는 <b>API key</b>를 복사해 아래에 붙여넣으세요. shared secret은 무시하세요. Haven에는 필요하지 않습니다.",
+      "lastfm_step_1": "Last.fm 계정으로 로그인하고 짧은 양식을 작성하세요 (이름은 \"RKlick Workspace\"으로 하고, 나머지 항목은 아무거나 입력해도 됩니다).",
+      "lastfm_step_2": "표시되는 <b>API key</b>를 복사해 아래에 붙여넣으세요. shared secret은 무시하세요. RKlick Workspace에는 필요하지 않습니다.",
       "steam_blurb": "플레이 중인 게임 표시",
       "steam_help": "Steam 키 페이지 열기",
       "steam_step_1": "Steam 계정으로 로그인하세요.",
@@ -1061,7 +1061,7 @@
       "spotify_help": "Spotify 개발자 대시보드 열기",
       "spotify_step_1": "위 링크를 사용하세요. <b>developer.spotify.com</b>으로 이동합니다.",
       "spotify_step_2": "Spotify 계정으로 로그인하세요. <b>Spotify Premium이 필요합니다.</b> 2026년부터 무료 계정에서는 Web API를 사용할 수 없으므로, Premium 없이는 나머지 단계가 작동하지 않습니다 (#5528). 요청하면 개발자 약관에 동의하세요.",
-      "spotify_step_3": "<b>Create app</b>을 클릭하세요. 소프트웨어를 만드는 것이 아니라 이름만 등록하는 것입니다. 이름은 \"Haven\"으로 하세요.",
+      "spotify_step_3": "<b>Create app</b>을 클릭하세요. 소프트웨어를 만드는 것이 아니라 이름만 등록하는 것입니다. 이름은 \"RKlick Workspace\"으로 하세요.",
       "spotify_step_4": "다음을 <b>Redirect URI</b>에 붙여넣으세요:<code class=\"setup-uri\">{{uri}}</code>",
       "spotify_step_5": "<b>Web API</b>를 체크하고 저장한 다음, 방금 만든 앱의 <b>Settings</b>를 여세요.",
       "spotify_step_6": "<b>Client ID</b>를 복사한 다음, <b>View client secret</b>을 클릭해 그것도 복사하세요.",
@@ -1196,9 +1196,9 @@
     "bot": {
       "hidden": "숨김: 봇 소유자 또는 관리자만 볼 수 있음",
       "callback_url": "콜백 URL",
-      "callback_url_hint": "(선택 사항: Haven이 이 URL로 메시지를 POST합니다)",
+      "callback_url_hint": "(선택 사항: RKlick Workspace이 이 URL로 메시지를 POST합니다)",
       "callback_secret": "콜백 시크릿",
-      "callback_secret_hint": "(선택 사항: X-Haven-Signature로 페이로드에 서명하는 데 사용됩니다)",
+      "callback_secret_hint": "(선택 사항: X-RKlick Workspace-Signature로 페이로드에 서명하는 데 사용됩니다)",
       "moderation": "관리",
       "moderation_hint": "(관리자 전용: 이 봇이 REST API로 사용자를 추방/차단/뮤트할 수 있게 합니다)",
       "allow_moderation": "이 봇이 관리 작업을 수행하도록 허용",
@@ -1229,7 +1229,7 @@
       "url_copied_bytes_unavailable": "이미지 URL을 복사했습니다 (이미지 데이터를 사용할 수 없음)",
       "url_copied_desktop": "이미지 URL을 복사했습니다 (이미지 픽셀을 복사할 수 없음)",
       "url_copied_browser": "이미지 URL을 복사했습니다 (브라우저가 이미지 복사를 차단함)",
-      "clipboard_denied_desktop": "클립보드에 접근할 수 없습니다. Haven 안을 클릭한 후 이미지 복사를 다시 시도하세요",
+      "clipboard_denied_desktop": "클립보드에 접근할 수 없습니다. RKlick Workspace 안을 클릭한 후 이미지 복사를 다시 시도하세요",
       "clipboard_denied_browser": "브라우저가 클립보드를 차단했습니다. 먼저 페이지를 클릭한 후 다시 시도하세요",
       "copy_failed": "이미지를 복사하지 못했습니다: {{error}}"
     }
@@ -1249,19 +1249,19 @@
     "push_permission_denied": "권한 거부됨",
     "push_subscribing": "구독 중…",
     "push_error": {
-      "secure": "푸시 알림에는 보안(HTTPS) 연결이 필요합니다. SSL 설정은 Haven 설치 가이드를 확인하세요.",
+      "secure": "푸시 알림에는 보안(HTTPS) 연결이 필요합니다. SSL 설정은 RKlick Workspace 설치 가이드를 확인하세요.",
       "unsupported": "브라우저가 푸시 알림을 지원하지 않습니다.",
-      "ios_install": "iOS에서는 Haven을 앱으로 설치한 경우에만 푸시 알림이 작동합니다. 공유 버튼 → 홈 화면에 추가를 탭한 다음, 홈 화면에서 Haven을 여세요.",
+      "ios_install": "iOS에서는 RKlick Workspace을 앱으로 설치한 경우에만 푸시 알림이 작동합니다. 공유 버튼 → 홈 화면에 추가를 탭한 다음, 홈 화면에서 RKlick Workspace을 여세요.",
       "ios_version": "이 iOS 브라우저 버전에서는 푸시 알림이 지원되지 않습니다. iOS 16.4 이상으로 업데이트하세요.",
       "service_worker": "서비스 워커 등록 실패: {{error}}",
-      "ssl_required": "푸시 알림에는 신뢰할 수 있는 SSL 인증서가 필요합니다.\n\n자체 서명 인증서는 푸시를 지원하지 않습니다. Cloudflare Tunnel을 사용하거나, localhost로 Haven에 접속하거나, Let's Encrypt 같은 신뢰할 수 있는 인증서를 설치하세요.",
-      "brave_setup": "Brave는 기본적으로 푸시 알림을 차단합니다. Brave 개인정보 설정에서 Use Google Services for Push Messaging을 켜고, Brave를 재시작한 후 Haven을 새로고침하세요. 그래도 안 되면 Chrome이나 Edge를 사용해 보세요.",
+      "ssl_required": "푸시 알림에는 신뢰할 수 있는 SSL 인증서가 필요합니다.\n\n자체 서명 인증서는 푸시를 지원하지 않습니다. Cloudflare Tunnel을 사용하거나, localhost로 RKlick Workspace에 접속하거나, Let's Encrypt 같은 신뢰할 수 있는 인증서를 설치하세요.",
+      "brave_setup": "Brave는 기본적으로 푸시 알림을 차단합니다. Brave 개인정보 설정에서 Use Google Services for Push Messaging을 켜고, Brave를 재시작한 후 RKlick Workspace을 새로고침하세요. 그래도 안 되면 Chrome이나 Edge를 사용해 보세요.",
       "brave_copy_hint": "이것을 Brave 주소 표시줄에 붙여넣고, Use Google Services for Push Messaging을 켠 다음 Brave를 재시작하세요.",
       "permission_denied": "알림 권한이 거부되었습니다. 브라우저 설정에서 이 사이트의 알림을 허용한 후 다시 시도하세요.",
       "permission_help_html": "<strong>해결 방법:</strong><br>• 주소 표시줄의 자물쇠/정보 아이콘 클릭 → 사이트 설정 → 알림 → 허용<br>• 또는 브라우저 설정 → 개인정보 보호 → 사이트 설정 → 알림",
-      "ios_help_html": "<strong>단계:</strong><br>1. Safari에서 <strong>공유</strong> 버튼을 탭하세요<br>2. <strong>홈 화면에 추가</strong>를 탭하세요<br>3. 홈 화면 아이콘으로 Haven을 여세요",
+      "ios_help_html": "<strong>단계:</strong><br>1. Safari에서 <strong>공유</strong> 버튼을 탭하세요<br>2. <strong>홈 화면에 추가</strong>를 탭하세요<br>3. 홈 화면 아이콘으로 RKlick Workspace을 여세요",
       "subscription_failed": "푸시 구독 실패: {{error}}",
-      "brave_subscription": "Brave가 푸시 구독을 차단했습니다. 푸시 메시지 및 Shields 설정을 확인하고, Brave를 재시작한 후 Haven을 새로고침하세요. 기술 세부 정보: {{error}}",
+      "brave_subscription": "Brave가 푸시 구독을 차단했습니다. 푸시 메시지 및 Shields 설정을 확인하고, Brave를 재시작한 후 RKlick Workspace을 새로고침하세요. 기술 세부 정보: {{error}}",
       "browser_service": "브라우저의 푸시 서비스에서 오류가 발생했습니다. 문제가 계속되면 Google Chrome이나 Microsoft Edge를 사용해 보세요.",
       "unknown": "알 수 없는 오류",
       "key_fetch_failed": "푸시 키를 가져오는 중 서버 오류가 발생했습니다"
@@ -1360,13 +1360,13 @@
     "selected_app": "선택한 앱",
     "app_audio_tip": "\"{{app}}\"의 오디오만 캡처하고 있습니다. 시스템 오디오나 음성 오디오는 포함되지 않습니다.",
     "system_audio": "🔊 시스템 오디오",
-    "system_audio_tip": "Haven을 제외한 모든 시스템 오디오를 캡처하고 있습니다. 내 목소리는 다시 들리지 않습니다.",
+    "system_audio_tip": "RKlick Workspace을 제외한 모든 시스템 오디오를 캡처하고 있습니다. 내 목소리는 다시 들리지 않습니다.",
     "system_audio_fallback": "🔊 시스템 오디오 (대체)",
-    "system_audio_fallback_tip": "앱별 캡처에 실패하여 Haven을 제외한 시스템 오디오로 공유하고 있습니다.",
-    "system_audio_fallback_tip_reason": "앱별 캡처에 실패하여 Haven을 제외한 시스템 오디오로 공유하고 있습니다. 원인: {{reason}}.",
+    "system_audio_fallback_tip": "앱별 캡처에 실패하여 RKlick Workspace을 제외한 시스템 오디오로 공유하고 있습니다.",
+    "system_audio_fallback_tip_reason": "앱별 캡처에 실패하여 RKlick Workspace을 제외한 시스템 오디오로 공유하고 있습니다. 원인: {{reason}}.",
     "all_audio": "🔊 모든 오디오 ⚠",
-    "all_audio_tip": "시스템 루프백을 그대로 사용하고 있습니다. Haven의 음성 출력이 포함될 수 있습니다 (음성 루프 가능).",
-    "all_audio_tip_reason": "시스템 루프백을 그대로 사용하고 있습니다. Haven의 음성 출력이 포함될 수 있습니다 (음성 루프 가능). 원인: {{reason}}.",
+    "all_audio_tip": "시스템 루프백을 그대로 사용하고 있습니다. RKlick Workspace의 음성 출력이 포함될 수 있습니다 (음성 루프 가능).",
+    "all_audio_tip_reason": "시스템 루프백을 그대로 사용하고 있습니다. RKlick Workspace의 음성 출력이 포함될 수 있습니다 (음성 루프 가능). 원인: {{reason}}.",
     "no_audio": "오디오 없음",
     "maximize": "최대화",
     "restore": "복원",
@@ -1504,7 +1504,7 @@
       "title": "푸시 알림",
       "enable": "푸시 사용",
       "checking": "확인 중...",
-      "hint": "Haven이 닫혀 있어도 알림을 받습니다"
+      "hint": "RKlick Workspace이 닫혀 있어도 알림을 받습니다"
     },
     "extension_updates": {
       "operation_failed": "확장 프로그램 작업에 실패했습니다.",
@@ -1514,7 +1514,7 @@
       "rollback_title": "확장 프로그램 롤백",
       "rollback_notes": "이 서버에 저장된 이전 버전을 복원합니다.",
       "update_title": "확장 프로그램 업데이트",
-      "plugin_warning": "플러그인은 Haven 안에서 JavaScript를 실행하며 메시지에 접근하거나 사용자 대신 행동할 수 있습니다. 신뢰할 수 있는 코드만 설치하세요. 이 작업은 이 인스턴스의 모든 사용자에 대해 파일을 교체합니다.",
+      "plugin_warning": "플러그인은 RKlick Workspace 안에서 JavaScript를 실행하며 메시지에 접근하거나 사용자 대신 행동할 수 있습니다. 신뢰할 수 있는 코드만 설치하세요. 이 작업은 이 인스턴스의 모든 사용자에 대해 파일을 교체합니다.",
       "theme_warning": "테마는 컨트롤을 변경하거나 숨기고 외부 리소스를 불러올 수 있습니다. 신뢰할 수 있는 테마만 설치하세요. 이 작업은 이 인스턴스의 모든 사용자에 대해 파일을 교체합니다.",
       "no_notes": "릴리스 노트가 없습니다.",
       "rollback": "롤백",
@@ -1608,7 +1608,7 @@
     },
     "desktop_shortcuts_section": {
       "title": "데스크톱 단축키",
-      "desc": "Haven이 백그라운드에 있어도 작동하는 전역 키보드 단축키입니다. 행을 클릭해 다시 지정하거나, “지우기”를 눌러 끌 수 있습니다.",
+      "desc": "RKlick Workspace이 백그라운드에 있어도 작동하는 전역 키보드 단축키입니다. 행을 클릭해 다시 지정하거나, “지우기”를 눌러 끌 수 있습니다.",
       "mute_unmute": "마이크 끄기 / 켜기",
       "deafen_undeafen": "헤드셋 끄기 / 켜기",
       "ptt": "눌러서 말하기",
@@ -1619,13 +1619,13 @@
     },
     "desktop_app_section": {
       "title": "데스크톱 앱",
-      "desc": "Haven Desktop 전용 설정입니다.",
+      "desc": "RKlick Desktop 전용 설정입니다.",
       "start_on_login": "로그인 시 시작",
-      "start_on_login_hint": "컴퓨터에 로그인하면 Haven Desktop을 자동으로 실행합니다.",
+      "start_on_login_hint": "컴퓨터에 로그인하면 RKlick Desktop을 자동으로 실행합니다.",
       "start_hidden": "트레이로 숨겨서 시작",
       "start_hidden_hint": "로그인 시 실행할 때 창을 표시하지 않고 시스템 트레이로 최소화된 상태로 시작합니다.",
       "minimize_to_tray": "닫을 때 트레이로 최소화",
-      "minimize_to_tray_hint": "창을 닫으면 종료하지 않고 Haven을 시스템 트레이로 숨깁니다.",
+      "minimize_to_tray_hint": "창을 닫으면 종료하지 않고 RKlick Workspace을 시스템 트레이로 숨깁니다.",
       "force_sdr": "SDR (sRGB) 색상 강제",
       "force_sdr_hint": "HDR 모니터에서 색이 바래거나 과포화되는 문제를 해결합니다. 다시 시작해야 합니다."
     },
@@ -1698,7 +1698,7 @@
       "save_btn": "설정 저장",
       "save_hint": "변경 사항은 저장을 클릭해야 적용됩니다. 취소하려면 닫기(✕)를 누르세요.",
       "save_notice": "아래 변경 사항을 적용하려면 <strong>설정 저장</strong>을 클릭해야 합니다.",
-      "login_title_hint": "로그인 화면의 HAVEN 로고 아래에 표시되는 사용자 지정 제목입니다.",
+      "login_title_hint": "로그인 화면의 RKLICK 로고 아래에 표시되는 사용자 지정 제목입니다.",
       "login_show_icon": "로그인 페이지에 서버 아이콘 표시",
       "login_show_banner": "서버 배너를 로그인 페이지 배경으로 사용",
       "login_message": "로그인 페이지 메시지",
@@ -1874,7 +1874,7 @@
         "hidden_on_profile_title": "역할을 관리하는 사람만 프로필 카드에서 이 역할을 봅니다"
       },
       "import_files_progress": "파일 {{count}}개 복사됨",
-      "import_files_copied": "사진과 파일 {{count}}개를 Haven으로 복사했습니다.",
+      "import_files_copied": "사진과 파일 {{count}}개를 RKlick Workspace으로 복사했습니다.",
       "import_files_links": "{{count}}개는 링크로 남았습니다 (만료됨, 너무 큼, 또는 접근 불가).",
       "import_files_disk": "서버의 디스크 공간이 부족해 복사를 멈췄습니다. 나머지는 링크로 남았습니다.",
       "transfer_title": "서버를 다른 사람에게 넘기기",
@@ -1883,7 +1883,7 @@
       "transfer_btn": "관리자 넘기기…",
       "transfer_pick": "먼저 목록에서 멤버를 고르세요",
       "shutdown_btn": "서버 종료",
-      "shutdown_hint": "Ctrl+C처럼 Haven을 안전하게 멈춥니다. 평소처럼 다시 시작하세요. Docker나 서비스 관리자가 Haven을 자동으로 다시 시작하면 재시작이 됩니다.",
+      "shutdown_hint": "Ctrl+C처럼 RKlick Workspace을 안전하게 멈춥니다. 평소처럼 다시 시작하세요. Docker나 서비스 관리자가 RKlick Workspace을 자동으로 다시 시작하면 재시작이 됩니다.",
       "shutdown_confirm": "지금 서버를 종료할까요? 다시 시작할 때까지 모두 연결이 끊깁니다.",
       "shutdown_sent": "서버를 종료하는 중입니다."
     },
@@ -1896,7 +1896,7 @@
         "title": "이모지",
         "system": "기기의 이모지",
         "twemoji": "Twemoji",
-        "hint": "Twemoji는 모든 기기에서 이모지를 똑같이 그립니다. 글꼴은 Haven이 직접 제공합니다."
+        "hint": "Twemoji는 모든 기기에서 이모지를 똑같이 그립니다. 글꼴은 RKlick Workspace이 직접 제공합니다."
       }
     },
     "whats_new": {
@@ -1930,7 +1930,7 @@
       "go_btn": "복구 설정으로 이동"
     },
     "wizard": {
-      "title": "Haven에 오신 것을 환영합니다",
+      "title": "RKlick Workspace에 오신 것을 환영합니다",
       "subtitle": "서버를 준비해 볼게요. 1분이면 충분합니다.",
       "step1_title": "내 서버",
       "step1_desc": "모든 것이 이미 실행 중입니다. 자동으로 설정된 항목은 다음과 같습니다:",
@@ -1955,7 +1955,7 @@
       "check_connection_btn": "연결 확인",
       "lan_only_hint": "<strong>LAN만 사용하나요?</strong> 친구들이 같은 WiFi에 있다면 이 단계를 건너뛰어도 됩니다. 자동으로 작동합니다.",
       "step4_title": "모든 준비가 끝났습니다!",
-      "step4_desc": "Haven이 실행 중이며 친구들을 맞을 준비가 되었습니다.",
+      "step4_desc": "RKlick Workspace이 실행 중이며 친구들을 맞을 준비가 되었습니다.",
       "check_configured": "서버 설정됨",
       "check_channel_created": "첫 채널 생성됨",
       "check_port_skipped": "포트 확인 건너뜀",
@@ -1992,7 +1992,7 @@
       "recheck_btn": "다시 확인",
       "check_failed": "확인 실패: {{error}}. 오프라인 상태일 수 있습니다.",
       "retry_btn": "다시 시도",
-      "setup_complete": "설정 완료! Haven에 오신 것을 환영합니다."
+      "setup_complete": "설정 완료! RKlick Workspace에 오신 것을 환영합니다."
     },
     "code_settings": {
       "title": "채널 코드 설정",
@@ -2011,7 +2011,7 @@
     },
     "add_server": {
       "title": "서버 추가",
-      "desc": "친구의 Haven 서버에 연결합니다",
+      "desc": "친구의 RKlick Workspace 서버에 연결합니다",
       "name_label": "서버 이름",
       "address_label": "서버 주소",
       "icon_label": "아이콘 URL",
@@ -2150,7 +2150,7 @@
     },
     "push_error": {
       "title": "푸시 알림을 사용할 수 없음",
-      "recommendation": "<strong>권장:</strong> 데스크톱의 Google Chrome, Microsoft Edge 또는 Opera.<br>iOS에서는 Safari 16.4 이상에서 Haven을 홈 화면에 추가해야 합니다.",
+      "recommendation": "<strong>권장:</strong> 데스크톱의 Google Chrome, Microsoft Edge 또는 Opera.<br>iOS에서는 Safari 16.4 이상에서 RKlick Workspace을 홈 화면에 추가해야 합니다.",
       "got_it": "확인"
     },
     "e2e_password": {
@@ -2174,38 +2174,38 @@
       "confirm_btn": "내 키 재설정"
     },
     "android_beta": {
-      "title": "Amni-Haven Android",
+      "title": "Amni-RKlick Workspace Android",
       "badge": "지금 이용 가능",
-      "subtitle": "Amnibro가 처음부터 직접 만든 Haven용 네이티브 Android 앱입니다!",
+      "subtitle": "Amnibro가 처음부터 직접 만든 RKlick Workspace용 네이티브 Android 앱입니다!",
       "feature_native": "네이티브 Android 경험",
       "feature_push": "Google Play를 통한 푸시 알림",
       "feature_chat": "채팅 및 음성 완전 지원",
-      "feature_built": "Haven을 위해 처음부터 새로 제작",
+      "feature_built": "RKlick Workspace을 위해 처음부터 새로 제작",
       "note": "지금 Google Play에서 이용할 수 있습니다:",
       "request_btn": "Google Play에서 받기",
       "later_btn": "나중에",
       "dont_show": "다시 표시하지 않기",
-      "credit": "<strong>Amnibro</strong>가 ❤️를 담아 만들었습니다. Amni-Haven Android 앱을 위한 놀라운 노력에 감사드립니다!"
+      "credit": "<strong>Amnibro</strong>가 ❤️를 담아 만들었습니다. Amni-RKlick Workspace Android 앱을 위한 놀라운 노력에 감사드립니다!"
     },
     "desktop_promo": {
-      "title": "Haven 데스크톱 앱",
+      "title": "RKlick Workspace 데스크톱 앱",
       "badge": "베타",
       "subtitle": "이제 사용 중인 플랫폼에서 이용할 수 있습니다!",
       "feature_notifs": "네이티브 시스템 알림",
       "feature_tray": "시스템 트레이로 최소화",
       "feature_audio": "앱별 오디오 라우팅",
       "feature_launcher": "내장 서버 런처",
-      "install_btn": "Haven 설치",
+      "install_btn": "RKlick Workspace 설치",
       "later_btn": "나중에",
       "dont_show": "다시 표시하지 않기"
     },
     "donors": {
       "title": "감사합니다",
-      "subtitle": "Haven은 애정으로 만들어지고 여러분 같은 분들의 후원으로 유지됩니다. 크든 작든 모든 후원이 정말 큰 힘이 됩니다.",
+      "subtitle": "RKlick Workspace은 애정으로 만들어지고 여러분 같은 분들의 후원으로 유지됩니다. 크든 작든 모든 후원이 정말 큰 힘이 됩니다.",
       "sponsors_title": "정기 후원자",
       "donors_title": "후원자",
       "note": "새 후원자는 릴리스마다 추가됩니다. 후원하셨는데 이름이 보이지 않는다면 다음 업데이트에 포함될 거예요!",
-      "kofi_btn": "Ko-fi에서 Haven 후원하기",
+      "kofi_btn": "Ko-fi에서 RKlick Workspace 후원하기",
       "sort_chronological": "초기 후원자",
       "sort_featured": "특별 감사!"
     },
@@ -2362,15 +2362,15 @@
       "back_to_servers": "← 서버 목록으로",
       "preview_select_hint": "가져올 채널을 선택하세요. 가져오기 전에 이름을 바꿀 수 있습니다.",
       "import_selected_btn": "선택 항목 가져오기",
-      "copy_files": "사진과 파일을 Haven으로 복사",
+      "copy_files": "사진과 파일을 RKlick Workspace으로 복사",
       "copy_files_hint": "Discord 링크는 약 하루 뒤에 작동하지 않습니다. 이 서버의 디스크 공간을 사용하며, 업로드 한도를 넘는 항목은 링크로 남습니다.",
       "import_complete": "가져오기가 완료되었습니다!",
-      "upload_hint": "Discord 내보내기 파일을 업로드하여 채널과 메시지를 Haven으로 가져오세요.",
+      "upload_hint": "Discord 내보내기 파일을 업로드하여 채널과 메시지를 RKlick Workspace으로 가져오세요.",
       "format_dce": "(JSON 또는 ZIP, 권장, 모든 사용자 포함)",
       "format_ddp": "(설정 → 개인정보 보호에서 받은 ZIP, 내 메시지만 포함)",
       "drop_text": "파일을 여기에 놓거나 ",
       "browse_link": "찾아보기",
-      "connect_hint": "Discord 서버의 기록을 Haven으로 바로 가져옵니다.",
+      "connect_hint": "Discord 서버의 기록을 RKlick Workspace으로 바로 가져옵니다.",
       "token_help_summary": "Discord 토큰은 어떻게 얻나요?",
       "token_step_1": "Chrome/Edge에서 <a href=\"https://discord.com/app\" target=\"_blank\" rel=\"noopener\">discord.com/app</a>을 여세요 (또는 데스크톱 앱 사용)",
       "token_step_2": "<kbd>F12</kbd>를 눌러 개발자 도구(DevTools)를 여세요",
@@ -2380,7 +2380,7 @@
       "desktop_app_hint": "<strong>데스크톱 앱:</strong> F12로 개발자 도구가 열리지 않으면 Discord를 완전히 종료한 뒤 다음 파일을 편집하세요:",
       "add_line_hint": "{ } 안 아무 곳에나 다음 줄을 추가하세요:",
       "restart_hint": "Discord를 다시 시작한 뒤 위 단계를 따르세요.",
-      "token_warning": "토큰은 비밀번호와 같습니다. Haven은 이 가져오기에만 토큰을 사용하며 절대 저장하지 않습니다.",
+      "token_warning": "토큰은 비밀번호와 같습니다. RKlick Workspace은 이 가져오기에만 토큰을 사용하며 절대 저장하지 않습니다.",
       "connected_as": "연결된 계정:"
     },
     "move_messages": {
@@ -2580,16 +2580,16 @@
       "windows_installer": "Windows 설치 프로그램",
       "linux_installer": "Linux 설치 프로그램",
       "macos_installer": "macOS 설치 프로그램",
-      "color_updated": "색상 프로필을 업데이트했습니다. 적용하려면 Haven Desktop을 다시 시작하세요.",
-      "vsync_updated": "GPU 수직 동기화 설정을 업데이트했습니다. 적용하려면 Haven Desktop을 다시 시작하세요.",
-      "frame_cap_updated": "프레임 속도 제한 설정을 업데이트했습니다. 적용하려면 Haven Desktop을 다시 시작하세요.",
-      "vaapi_updated": "VA-API 설정을 업데이트했습니다. 적용하려면 Haven Desktop을 다시 시작하세요.",
-      "x11_updated": "X11 모드를 업데이트했습니다. 적용하려면 Haven Desktop을 다시 시작하세요."
+      "color_updated": "색상 프로필을 업데이트했습니다. 적용하려면 RKlick Desktop을 다시 시작하세요.",
+      "vsync_updated": "GPU 수직 동기화 설정을 업데이트했습니다. 적용하려면 RKlick Desktop을 다시 시작하세요.",
+      "frame_cap_updated": "프레임 속도 제한 설정을 업데이트했습니다. 적용하려면 RKlick Desktop을 다시 시작하세요.",
+      "vaapi_updated": "VA-API 설정을 업데이트했습니다. 적용하려면 RKlick Desktop을 다시 시작하세요.",
+      "x11_updated": "X11 모드를 업데이트했습니다. 적용하려면 RKlick Desktop을 다시 시작하세요."
     },
     "shortcuts": {
       "record": "기록",
       "press_key": "키를 누르세요…",
-      "native_hook_error": "\"{{shortcut}}\"을(를) 활성화하지 못했습니다. 이 단축키에는 네이티브 입력 후크(uiohook)가 필요한데, 이 컴퓨터에서는 로드되지 않았습니다. 터미널에서 Haven을 실행해 설치 방법을 확인하거나, 일반 키 조합(예: Ctrl+Shift+P)을 선택하세요.",
+      "native_hook_error": "\"{{shortcut}}\"을(를) 활성화하지 못했습니다. 이 단축키에는 네이티브 입력 후크(uiohook)가 필요한데, 이 컴퓨터에서는 로드되지 않았습니다. 터미널에서 RKlick Workspace을 실행해 설치 방법을 확인하거나, 일반 키 조합(예: Ctrl+Shift+P)을 선택하세요.",
       "conflict": "\"{{shortcut}}\"을(를) 등록하지 못했습니다. 이 조합은 이미 Windows나 다른 앱에서 사용 중입니다. 다른 조합을 시도하세요.",
       "register_failed": "단축키를 등록하지 못했습니다. 이미 사용 중이거나, 데스크톱 앱 버전이 아직 이 바인딩 유형을 지원하지 않을 수 있습니다.",
       "ptt_save_failed": "PTT 모드를 저장하지 못했습니다. 데스크톱 앱 업데이트가 필요할 수 있습니다."
@@ -2670,7 +2670,7 @@
     "sync_updated": "서버 목록 업데이트: {{added}}개 추가, {{removed}}개 제거, {{renamed}}개 이름 변경",
     "sync_failed": "동기화하지 못했습니다",
     "same_server_as": "{{name}}과(와) 같은 서버",
-    "desktop_not_changed": "Haven Desktop에서 변경하지 못했습니다"
+    "desktop_not_changed": "RKlick Desktop에서 변경하지 못했습니다"
   },
   "common": {
     "copy": "복사",
@@ -2741,7 +2741,7 @@
       "step_1": "<a href=\"https://developers.giphy.com/\" target=\"_blank\" rel=\"noopener\">developers.giphy.com</a>으로 이동하세요",
       "step_2": "계정을 만드세요 (또는 로그인)",
       "step_3": "<b>Create an App</b>을 클릭하고 → <b>API</b>를 선택하세요",
-      "step_4": "이름은 아무거나 지정하세요 (예: \"Haven Chat\")",
+      "step_4": "이름은 아무거나 지정하세요 (예: \"RKlick Workspace Chat\")",
       "step_5": "API 키를 복사해 아래에 붙여넣으세요",
       "key_placeholder": "API 키를 붙여넣으세요…",
       "save_btn": "저장",
@@ -2752,11 +2752,11 @@
     }
   },
   "games": {
-    "page_title": "{{title}} | Haven",
-    "back_to_haven": "Haven으로 돌아가기",
+    "page_title": "{{title}} | RKlick Workspace",
+    "back_to_haven": "RKlick Workspace으로 돌아가기",
     "loading": "불러오는 중…",
     "flash": {
-      "page_title": "Flash 게임 | Haven",
+      "page_title": "Flash 게임 | RKlick Workspace",
       "default_title": "Flash 게임",
       "loading": "불러오는 중…",
       "volume": "볼륨",
@@ -2768,10 +2768,10 @@
       "no_file": "지정된 SWF 파일이 없습니다",
       "emulator_failed": "Ruffle Flash 에뮬레이터를 불러오지 못했습니다.",
       "check_connection": "인터넷 연결을 확인하세요.",
-      "not_installed": "서버에 설치되어 있지 않을 수 있습니다. 서버 운영자가 Haven 폴더에서 npm install을 실행하면 추가할 수 있습니다."
+      "not_installed": "서버에 설치되어 있지 않을 수 있습니다. 서버 운영자가 RKlick Workspace 폴더에서 npm install을 실행하면 추가할 수 있습니다."
     },
     "io": {
-      "page_title": ".io 게임 | Haven",
+      "page_title": ".io 게임 | RKlick Workspace",
       "title": ".io 게임",
       "search": "게임 검색…",
       "no_matches": "검색과 일치하는 게임이 없습니다",
@@ -2815,7 +2815,7 @@
       }
     },
     "flappy": {
-      "page_title": "Shippy Container | Haven",
+      "page_title": "Shippy Container | RKlick Workspace",
       "leaderboard": "순위표",
       "score": "점수:",
       "best": "최고:",
@@ -2838,7 +2838,7 @@
     "recording_hint": "녹음 중입니다. 마이크나 보내기를 클릭하면 게시되고, Escape를 누르면 버려집니다.",
     "send": "보내기",
     "unsupported": "이 브라우저는 오디오를 녹음할 수 없습니다.",
-    "mic_denied": "음성 메시지를 보내려면 Haven에 마이크 권한이 필요합니다. 허용한 뒤 다시 시도하세요.",
+    "mic_denied": "음성 메시지를 보내려면 RKlick Workspace에 마이크 권한이 필요합니다. 허용한 뒤 다시 시도하세요.",
     "too_short": "너무 짧아서 보낼 수 없습니다."
   },
   "format_picker": {
@@ -2898,9 +2898,9 @@
     "self_title": "{{name}} (나)",
     "offline_away": "오프라인 / 자리 비움",
     "no_messages": "아직 메시지가 없습니다.",
-    "safety_notice": "Haven은 누구의 신원도 확인할 수 없습니다. 이름은 고유하지 않으므로, 무언가를 공유하기 전에 대화 상대가 누구인지 확실히 알고 있는지 확인하세요.",
+    "safety_notice": "RKlick Workspace은 누구의 신원도 확인할 수 없습니다. 이름은 고유하지 않으므로, 무언가를 공유하기 전에 대화 상대가 누구인지 확실히 알고 있는지 확인하세요.",
     "safety_dismiss": "확인했습니다. 다시 표시하지 않기",
-    "gps_notice": "Haven은 암호화되지 않은 사진과 동영상에서 GPS 데이터를 자동으로 제거합니다. DM은 암호화되어 있어 여기서는 그럴 수 없습니다. 보내는 사진과 동영상에 각별히 주의하세요. 사진을 찍거나 녹화하기 전에 카메라의 GPS를 끄고, 기존 미디어의 GPS 데이터도 꼼꼼히 지우세요.",
+    "gps_notice": "RKlick Workspace은 암호화되지 않은 사진과 동영상에서 GPS 데이터를 자동으로 제거합니다. DM은 암호화되어 있어 여기서는 그럴 수 없습니다. 보내는 사진과 동영상에 각별히 주의하세요. 사진을 찍거나 녹화하기 전에 카메라의 GPS를 끄고, 기존 미디어의 GPS 데이터도 꼼꼼히 지우세요.",
     "blocked_link_tooltip": "이 서버에서는 {{host}} 링크가 허용되지 않아 클릭할 수 없게 했습니다.",
     "blocked_link_badge": "차단된 링크",
     "blocked_image": "⚠ 차단된 도메인의 이미지입니다. 그래도 불러오려면 클릭하세요"
@@ -3013,7 +3013,7 @@
     "tags_editor_hint": "한 줄에 태그 하나씩 입력하세요. 원한다면 \"🎨 미술\"처럼 이모지를 앞에 붙이세요. 최대 20개."
   },
   "whats_new": {
-    "title": "Haven {{version}}의 새로운 기능",
+    "title": "RKlick Workspace {{version}}의 새로운 기능",
     "settings_hint": "설정 > 새로운 기능에서 표시 시점을 고를 수 있습니다.",
     "unavailable": "이 서버에서는 릴리스 노트를 볼 수 없습니다."
   }

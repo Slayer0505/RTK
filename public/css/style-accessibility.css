@@ -264,3 +264,75 @@ html.lite-mode :is(.lp-image, .lp-avatar, .lp-play, .link-preview-gallery) {
 }
 .a11y-reset-btn:hover { color: var(--text-primary); border-color: var(--accent); }
 .a11y-reset-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* ── Admin-only screenshot & capture protection ─────────── */
+body.screenshot-protected .message-list,
+body.screenshot-protected .media-gallery,
+body.screenshot-protected .image-zoom-overlay,
+body.screenshot-protected .webcam-container,
+body.screenshot-protected .screen-share-tile {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#screenshot-watermark-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+#screenshot-privacy-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 13, 20, 0.92);
+  backdrop-filter: blur(18px);
+  color: var(--text-primary, #e8ecf5);
+  text-align: center;
+}
+
+body.screenshot-protected.screenshot-veil-active #screenshot-privacy-veil {
+  display: flex;
+}
+
+.screenshot-veil-card {
+  padding: 1.5rem 2rem;
+  border-radius: 0.75rem;
+  background: var(--bg-card, #111726);
+  border: 1px solid var(--border, #232d48);
+  max-width: 22rem;
+}
+
+.screenshot-veil-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.screenshot-veil-card p {
+  margin: 0.375rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #9ba5c2);
+}
+
+@media print {
+  body.screenshot-protected #app,
+  body.screenshot-protected .modal-overlay {
+    display: none !important;
+  }
+  body.screenshot-protected::after {
+    content: "Printing and PDF export are disabled by your workspace administrator.";
+    display: block;
+    padding: 3rem;
+    font-family: sans-serif;
+    font-size: 1.1rem;
+    color: #111;
+    text-align: center;
+  }
+}

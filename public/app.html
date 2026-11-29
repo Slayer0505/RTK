@@ -5,15 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#1a1a2e">
   <meta name="theme-color" content="#0a0d14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="/manifest.webmanifest">
-  <title>Haven</title>
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cG9seWdvbiBwb2ludHM9IjUwLDMgOTMsMjggOTMsNzIgNTAsOTcgNyw3MiA3LDI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2YjRmZGIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9IjUwIiB5PSI2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIzOCIgZmlsbD0iIzZiNGZkYiIgb3BhY2l0eT0iMC45NSI+SDwvdGV4dD48L3N2Zz4=">
   <title>RKlick Workspace</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/style.css?v=4.31.7430">
@@ -29,13 +25,10 @@
       <!-- ─── Server Bar (far left, like Discord) ─────── -->
       <nav class="server-bar" id="server-bar" data-haven-region="server-rail">
         <div class="server-icon home active" id="home-server" data-i18n-title="app.sidebar.this_server"
-          title="This Server">
-          <span class="server-icon-text">⬡</span>
-          <div class="server-icon home active" id="home-server" data-i18n-title="app.sidebar.this_server"
-            title="This Workspace">
-            <span class="server-icon-text" style="color:#4c6ef5;font-weight:800">❯</span>
-            <span class="server-status-dot online"></span>
-          </div>
+          title="This Workspace">
+          <span class="server-icon-text" style="color:#4c6ef5;font-weight:800">❯</span>
+          <span class="server-status-dot online"></span>
+        </div>
           <div class="server-separator"></div>
           <div id="server-list" data-haven-region="server-list"></div>
           <button class="server-icon add-server" id="add-server-btn" data-i18n-title="app.sidebar.add_server"
@@ -57,8 +50,6 @@
         <div class="sidebar-resize-handle" id="sidebar-resize-handle"></div>
         <div class="sidebar-header">
           <div class="brand">
-            <span class="logo-sm">⬡</span>
-            <span class="brand-text">HAVEN</span>
             <span class="logo-sm" style="color:#4c6ef5;font-weight:800">❯</span>
             <span class="brand-text">RKLICK</span>
           </div>
@@ -284,8 +275,6 @@
                 your search.</p>
               <div class="tp-sr-only" id="theme-gallery-status" role="status" aria-live="polite"></div>
               <div class="tp-builtin-source" hidden>
-                <button class="theme-btn active" data-theme="haven" title="Haven"><span
-                    class="theme-icon">⬡</span></button>
                 <button class="theme-btn active" data-theme="rklick-dark" title="RKlick Dark"><span
                     class="theme-icon">❯</span></button>
                 <button class="theme-btn" data-theme="rklick-light" title="RKlick Light"><span
@@ -669,10 +658,6 @@
         <!-- Welcome Screen -->
         <div id="no-channel-msg" class="welcome-screen" data-haven-region="welcome">
           <div class="welcome-content">
-            <div class="welcome-icon">⬡</div>
-            <h2 data-i18n="welcome.title">Welcome to Haven</h2>
-            <p data-i18n="welcome.subtitle">Join a channel with a code from your friends,<br>
-              or create one if you're the admin.</p>
             <div class="welcome-icon" style="color:#4c6ef5">❯</div>
             <h2 data-i18n="welcome.title">Welcome to RKlick Workspace</h2>
             <p data-i18n="welcome.subtitle">Select or join a channel to collaborate with your team,<br>
@@ -1412,10 +1397,6 @@
   <div class="modal-overlay" id="setup-wizard-modal" style="display:none">
     <div class="modal modal-wizard">
       <div class="wizard-header">
-        <span class="wizard-hex">⬡</span>
-        <h2 data-i18n="modals.wizard.title">Welcome to Haven</h2>
-        <p class="wizard-subtitle" data-i18n="modals.wizard.subtitle">Let's get your server ready. This only takes a
-          minute.</p>
         <span class="wizard-hex" style="color:#4c6ef5">❯</span>
         <h2 data-i18n="modals.wizard.title">Welcome to RKlick Workspace</h2>
         <p class="wizard-subtitle" data-i18n="modals.wizard.subtitle">Let's get your organization workspace ready. This
@@ -1448,11 +1429,6 @@
                 you!)</span></div>
           </div>
           <div class="wizard-info-box">
-            <strong data-i18n="modals.wizard.server_name_label">Your server name:</strong>
-            <input type="text" id="wizard-server-name" class="wizard-input" value="Haven"
-              placeholder="e.g. My Server, The Hideout" data-i18n-placeholder="modals.wizard.server_name_placeholder">
-            <span class="wizard-hint" data-i18n="modals.wizard.server_name_hint">This is what your friends see in their
-              server list.</span>
             <strong data-i18n="modals.wizard.server_name_label">Your workspace name:</strong>
             <input type="text" id="wizard-server-name" class="wizard-input" value="RKlick Workspace"
               placeholder="e.g. Acme Corp, Engineering" data-i18n-placeholder="modals.wizard.server_name_placeholder">
@@ -1508,7 +1484,7 @@
         <!-- Step 4: You're ready -->
         <div class="wizard-step" id="wizard-step-4" style="display:none">
           <h3>🎉 <span data-i18n="modals.wizard.step4_title">You're All Set!</span></h3>
-          <p data-i18n="modals.wizard.step4_desc">Haven is running and ready for your friends.</p>
+          <p data-i18n="modals.wizard.step4_desc">RKlick Workspace is running and ready for your friends.</p>
           <div class="wizard-checklist">
             <div class="wizard-check">✅ <span data-i18n="modals.wizard.check_configured">Server configured</span></div>
             <div class="wizard-check" id="wizard-summary-channel">✅ <span
@@ -1593,7 +1569,7 @@
   <div class="modal-overlay" id="add-server-modal" style="display:none">
     <div class="modal">
       <h3 id="add-server-modal-title" data-i18n="modals.add_server.title">Add a Server</h3>
-      <p class="modal-desc" data-i18n="modals.add_server.desc_signin">Enter the address of another Haven server. You
+      <p class="modal-desc" data-i18n="modals.add_server.desc_signin">Enter the address of another RKlick Workspace. You
         sign in there, or make an account, the first time you open it.</p>
       <div class="form-group">
         <label data-i18n="modals.add_server.address_label">Server Address</label>
@@ -1820,7 +1796,7 @@
         <div class="collapsible-section-body collapsed" id="animate-learn-more-body">
           <small class="muted-text" style="display:block;margin-bottom:6px;opacity:0.6"
             data-i18n="modals.edit_profile.animate_note_intro">Controls how animations on your profile will appear for
-            every user on Haven. This applies to both your avatar and border, assuming you upload an animated image such
+            every user on RKlick Workspace. This applies to both your avatar and border, assuming you upload an animated image such
             as a GIF or APNG.</small>
           <small class="muted-text" style="display:block;margin-bottom:4px;opacity:0.6"
             data-i18n="modals.edit_profile.animate_note_trigger">Trigger: Animations on your profile will loop when a
@@ -2285,7 +2261,7 @@
                 <button type="button" class="layout-opt active" data-layout="" role="radio" aria-checked="true"
                   data-i18n="app.theme.layout_original">Original</button>
               </div>
-              <small class="settings-hint" data-i18n="settings.layout.style.hint">Original is Haven's own layout. The
+              <small class="settings-hint" data-i18n="settings.layout.style.hint">Original is RKlick's own layout. The
                 others come from layout plugins on this server. Saved per browser.</small>
             </div>
             <div class="settings-subsection" id="layout-categories-subsection">
@@ -2469,7 +2445,7 @@
                 <option value="twemoji" data-i18n="settings.accessibility.emoji.twemoji">Twemoji</option>
               </select>
               <small class="settings-hint" style="display:block" data-i18n="settings.accessibility.emoji.hint">Twemoji
-                draws emoji the same on every device, from a font Haven serves itself.</small>
+                draws emoji the same on every device, from a font RKlick Workspace serves itself.</small>
             </div>
             <div class="settings-subsection" id="a11y-motion-subsection">
               <small class="settings-group-label" id="reduce-motion-label">🌙 <span
@@ -2609,7 +2585,7 @@
             </div>
             <small class="settings-hint" style="display:block" data-i18n="settings.toolbar_icons.glyphs_note">Monochrome
               and Colorful Emoji change the message toolbars. Glyphs redraws icons across the whole interface with the
-              bundled Haven Glyphs plugin; message text, reactions and pickers are left alone.</small>
+              bundled RKlick Glyphs plugin; message text, reactions and pickers are left alone.</small>
             <label class="toolbar-slots-row" for="toolbar-visible-slots">
               <span data-i18n="settings.toolbar_icons.visible_slots">Visible toolbar slots before overflow</span>
               <input type="range" id="toolbar-visible-slots" min="1" max="7" step="1" value="3">
@@ -2898,7 +2874,7 @@
             <small class="settings-hint" style="display:block;margin-bottom:6px"
               data-i18n="settings.chat_behavior.mouse_nav_hint">Back closes the thread or pop-out DM you opened, or
               returns to the channel you came from. Turn this off if a side button is your push to talk or a hotkey in
-              another program: the side buttons then do nothing in Haven.</small>
+              another program: the side buttons then do nothing in RKlick Workspace.</small>
             <label class="select-row">
               <span data-i18n="settings.chat_behavior.official_style">Official messages</span>
               <select id="official-style-select" style="max-width:160px">
@@ -3102,7 +3078,7 @@
               </label>
               <small class="settings-hint" style="display:block;margin-bottom:6px"
                 data-i18n="settings.sounds_section.voice_action_cues_hint">Play short cue tones when muting, unmuting,
-                deafening, or using push-to-talk in Haven Desktop.</small>
+                deafening, or using push-to-talk in RKlick Desktop.</small>
               <label class="volume-row">
                 <span data-i18n="settings.sounds_section.volume">Volume</span>
                 <input type="range" id="notif-volume" min="0" max="100" value="50" class="slider-sm">
@@ -3220,7 +3196,7 @@
               <small class="settings-hint" id="push-notif-status"
                 data-i18n="settings.push_section.checking">Checking...</small>
               <small class="settings-hint" style="opacity:0.5" data-i18n="settings.push_section.hint">Receive
-                notifications even when Haven is closed</small>
+                notifications even when RKlick Workspace is closed</small>
             </div>
           </div>
 
@@ -3256,8 +3232,8 @@
                 <input type="checkbox" id="desktop-app-activity">
               </label>
               <small class="settings-hint" style="display:block"
-                data-i18n="settings.activity_section.desktop_apps_hint">Haven Desktop only. Games and music players that
-                support rich presence, the kind that shows in Discord, appear as your activity on this server. Haven
+                data-i18n="settings.activity_section.desktop_apps_hint">RKlick Desktop only. Games and music players that
+                support rich presence, the kind that shows in Discord, appear as your activity on this server. RKlick Workspace
                 Desktop asks before switching it on, for each server separately. Nothing is looked up online, so there
                 is no artwork, and it only works while Discord itself is closed.</small>
             </div>
@@ -3268,7 +3244,7 @@
               <small class="settings-hint" data-i18n="modals.common.loading">Loading…</small>
             </div>
             <small class="settings-hint" style="display:block;margin-top:6px"
-              data-i18n="settings.activity_section.connections_hint">Haven's own music player needs no connection. It
+              data-i18n="settings.activity_section.connections_hint">RKlick's own music player needs no connection. It
               shares automatically while you're listening in a voice channel.</small>
 
             <!-- Listening presence (any music player) -->
@@ -3280,7 +3256,7 @@
                   href="https://github.com/ancsemi/Haven/blob/main/docs/listening-api.md" target="_blank"
                   rel="noopener noreferrer">Listening API</a>.</small>
               <label class="toggle-row">
-                <span data-i18n="settings.listening.toggle">Show my music on Haven</span>
+                <span data-i18n="settings.listening.toggle">Show my music on RKlick Workspace</span>
                 <input type="checkbox" id="listening-enabled">
               </label>
               <div id="listening-url-row" hidden style="margin-top:8px">
@@ -3393,7 +3369,7 @@
           <div class="settings-section" id="section-sessions">
             <h5 class="settings-section-title">💻 <span data-i18n="settings.sessions_section.title">Active
                 Sessions</span></h5>
-            <small class="settings-hint" data-i18n="settings.sessions_section.hint">Devices with Haven open right now. A
+            <small class="settings-hint" data-i18n="settings.sessions_section.hint">Devices with RKlick Workspace open right now. A
               device that is signed in but closed will not be listed, so sign out everywhere if you think someone else
               has your account.</small>
             <div id="sessions-list" class="sessions-list"></div>
@@ -3590,7 +3566,7 @@
             <h5 class="settings-section-title">⌨️ <span data-i18n="settings.desktop_shortcuts_section.title">Desktop
                 Shortcuts</span></h5>
             <p class="settings-desc" data-i18n="settings.desktop_shortcuts_section.desc">Global keyboard shortcuts,
-              active even when Haven is in the background. Click a row to rebind, or “Clear” to disable.</p>
+              active even when RKlick Workspace is in the background. Click a row to rebind, or “Clear” to disable.</p>
             <div class="shortcut-table" id="shortcut-table">
               <div class="shortcut-row" id="shortcut-row-mute">
                 <span class="shortcut-label" data-i18n="settings.desktop_shortcuts_section.mute_unmute">Mute /
@@ -3653,7 +3629,7 @@
             </div>
             <p class="settings-hint" id="shortcut-status" style="margin-top:8px"
               data-i18n="settings.desktop_shortcuts_section.binding_hint">Lone modifiers (Alt / Ctrl / Shift) and extra
-              mouse buttons (Mouse4 / Mouse5) can be bound here. Some bindings require a recent Haven Desktop build to
+              mouse buttons (Mouse4 / Mouse5) can be bound here. Some bindings require a recent RKlick Desktop build to
               register at the OS level.</p>
           </div>
 
@@ -3661,7 +3637,7 @@
           <div class="settings-section" id="section-desktop-app" style="display:none">
             <h5 class="settings-section-title">🖥️ <span data-i18n="settings.desktop_app_section.title">Desktop
                 App</span></h5>
-            <p class="settings-desc" data-i18n="settings.desktop_app_section.desc">Settings specific to Haven Desktop.
+            <p class="settings-desc" data-i18n="settings.desktop_app_section.desc">Settings specific to RKlick Desktop.
             </p>
 
             <div class="desktop-pref-row">
@@ -3669,7 +3645,7 @@
                 <input type="checkbox" id="pref-start-on-login">
                 <span class="toggle-label" data-i18n="settings.desktop_app_section.start_on_login">Start on Login</span>
               </label>
-              <p class="settings-hint" data-i18n="settings.desktop_app_section.start_on_login_hint">Launch Haven Desktop
+              <p class="settings-hint" data-i18n="settings.desktop_app_section.start_on_login_hint">Launch RKlick Desktop
                 automatically when you log in to your computer.</p>
             </div>
 
@@ -3690,7 +3666,7 @@
                   Close</span>
               </label>
               <p class="settings-hint" data-i18n="settings.desktop_app_section.minimize_to_tray_hint">Closing the window
-                hides Haven to the system tray instead of quitting.</p>
+                hides RKlick Workspace to the system tray instead of quitting.</p>
             </div>
 
             <div class="desktop-pref-row" id="pref-flash-taskbar-row" style="display:none">
@@ -3699,8 +3675,8 @@
                 <span class="toggle-label" data-i18n="settings.desktop_app_section.flash_taskbar">Flash the Taskbar for
                   Notifications</span>
               </label>
-              <p class="settings-hint" data-i18n="settings.desktop_app_section.flash_taskbar_hint">While Haven is in the
-                background, a notification also lights up its taskbar button until you open Haven. Turn this off to keep
+              <p class="settings-hint" data-i18n="settings.desktop_app_section.flash_taskbar_hint">While RKlick Workspace is in the
+                background, a notification also lights up its taskbar button until you open RKlick Workspace. Turn this off to keep
                 the taskbar quiet; notifications still show.</p>
             </div>
 
@@ -3765,7 +3741,7 @@
               </label>
               <p class="settings-hint" data-i18n="settings.debug_section.listener_only_hint">Join voice channels without
                 requesting microphone access. You'll hear everyone but won't be able to talk. Useful if you don't own a
-                mic, can't grant mic permission right now, or just want to listen in. Haven will also fall back to
+                mic, can't grant mic permission right now, or just want to listen in. RKlick Workspace will also fall back to
                 listener-only automatically if the mic can't be opened for any reason. (#5380)</p>
             </div>
 
@@ -3800,9 +3776,9 @@
                 <span class="toggle-label" data-i18n="settings.debug_section.screen_audio_webaudio">Web Audio mixing for
                   screen-share audio</span>
               </label>
-              <p class="settings-hint" data-i18n="settings.debug_section.screen_audio_webaudio_hint">By default Haven
+              <p class="settings-hint" data-i18n="settings.debug_section.screen_audio_webaudio_hint">By default RKlick Workspace
                 plays incoming screen-share audio straight through the audio element, which keeps it in sync with the
-                video over a TURN/relay connection. Turn this on to route it through Haven's Web Audio mixer instead,
+                video over a TURN/relay connection. Turn this on to route it through RKlick's Web Audio mixer instead,
                 which unlocks the per-stream volume boost above 100% but can cause audio stutter and audio/video desync
                 over a relay (it's fine on a local network). Leave it off if a screen share's audio stutters or drifts
                 out of sync. (#5426)</p>
@@ -3830,7 +3806,7 @@
               </label>
               <p class="settings-hint" data-i18n="settings.debug_section.recover_muted_streams_hint">Turn this on if
                 someone's stream freezes for you while you can still hear them, and only leaving and rejoining fixes it.
-                Haven then reloads the stream for you, and asks the person sharing to resend it if that doesn't help. It
+                RKlick Workspace then reloads the stream for you, and asks the person sharing to resend it if that doesn't help. It
                 can also reload a stream that is only showing a still screen, so leave it off unless you see the freeze.
                 Only the person watching needs it on.</p>
             </div>
@@ -3856,7 +3832,7 @@
               <p class="settings-hint" data-i18n="settings.debug_section.voice_glare_ice_fix_hint">If you sometimes
                 rejoin a voice call and still can't hear one or more people until you leave and rejoin, turn this on.
                 When two people reconnect at the same moment their connections can collide mid-repair and one direction
-                of audio stays dead; this makes Haven re-run the repair so the audio comes back on its own. Off by
+                of audio stays dead; this makes RKlick Workspace re-run the repair so the audio comes back on its own. Off by
                 default while it's still being tested. (#5444)</p>
             </div>
 
@@ -3879,7 +3855,7 @@
                   (Nvidia G-Sync fix)</span>
               </label>
               <p class="settings-hint" data-i18n="settings.debug_section.disable_gpu_vsync_hint">Workaround for Nvidia
-                G-Sync / VRR monitors where Haven Desktop drops to ~5 FPS after the window is minimized or hidden behind
+                G-Sync / VRR monitors where RKlick Desktop drops to ~5 FPS after the window is minimized or hidden behind
                 another window. Tells Chromium not to wait for the monitor's vsync signal before drawing frames. May
                 cause visible tearing on monitors without variable refresh rate. Requires restart to take effect.</p>
             </div>
@@ -3902,7 +3878,7 @@
                 <span class="toggle-label" data-i18n="settings.debug_section.linux_vaapi">Hardware video encoding on
                   Linux (VA-API)</span>
               </label>
-              <p class="settings-hint" data-i18n="settings.debug_section.linux_vaapi_hint">Linux only. Lets Haven
+              <p class="settings-hint" data-i18n="settings.debug_section.linux_vaapi_hint">Linux only. Lets RKlick Workspace
                 Desktop use your graphics card's VA-API video encoder for screen sharing even where Chromium's driver
                 blocklist would not, including on Nvidia cards. It can lower CPU use while you share, but some drivers
                 give black or broken video, so it is off by default. Requires restart to take effect.</p>
@@ -3913,7 +3889,7 @@
                 <input type="checkbox" id="pref-linux-x11">
                 <span class="toggle-label" data-i18n="settings.debug_section.linux_x11">Run in X11 mode on Linux</span>
               </label>
-              <p class="settings-hint" data-i18n="settings.debug_section.linux_x11_hint">Linux only. Runs Haven Desktop
+              <p class="settings-hint" data-i18n="settings.debug_section.linux_x11_hint">Linux only. Runs RKlick Desktop
                 through X11 (XWayland) instead of native Wayland. Try it if the window flickers, which some Nvidia cards
                 do on Wayland. In this mode screen sharing may only list some windows. Requires restart to take effect.
               </p>
@@ -3932,7 +3908,7 @@
             <div class="admin-settings" id="section-update">
               <h5 class="settings-section-subtitle">⬆️ <span data-i18n="settings.admin.update_title">Server
                   Updates</span></h5>
-              <small class="settings-hint" data-i18n="settings.admin.update_hint">Check for new Haven releases and apply
+              <small class="settings-hint" data-i18n="settings.admin.update_hint">Check for new RKlick Workspace releases and apply
                 them in place. The server will create a pre-update backup automatically and restart itself.</small>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
                 <button class="btn-sm btn-accent" id="update-check-btn"
@@ -3946,8 +3922,8 @@
                 <button class="btn-sm danger" id="server-shutdown-btn" data-i18n="settings.admin.shutdown_btn">Shut Down
                   Server</button>
               </div>
-              <small class="settings-hint" data-i18n="settings.admin.shutdown_hint">Stops Haven cleanly, the same as
-                Ctrl+C. Start it again the way you usually do. If Docker or a service manager restarts Haven on its own,
+              <small class="settings-hint" data-i18n="settings.admin.shutdown_hint">Stops RKlick Workspace cleanly, the same as
+                Ctrl+C. Start it again the way you usually do. If Docker or a service manager restarts RKlick Workspace on its own,
                 this restarts it instead.</small>
             </div>
 
@@ -3973,7 +3949,7 @@
               <label class="select-row">
                 <span data-i18n="settings.admin.server_name">Server Name</span>
                 <input type="text" id="server-name-input" maxlength="32" class="settings-text-input"
-                  style="max-width:160px" placeholder="HAVEN">
+                  style="max-width:160px" placeholder="RKLICK">
                 <span data-i18n="settings.admin.server_name">Workspace Name</span>
                 <input type="text" id="server-name-input" maxlength="32" class="settings-text-input"
                   style="max-width:160px" placeholder="RKlick Workspace">
@@ -3986,7 +3962,7 @@
                   placeholder="(shown on login page)">
               </label>
               <small class="settings-hint" style="margin-top:2px;display:block"
-                data-i18n="settings.admin.login_title_hint">Custom title displayed on the login screen below the HAVEN
+                data-i18n="settings.admin.login_title_hint">Custom title displayed on the login screen below the RKLICK
                 logo.</small>
               <div id="login-branding" style="margin-top:10px">
                 <label class="toggle-row">
@@ -4085,10 +4061,10 @@
                   <span data-i18n="settings.admin.default_theme">Default Theme</span>
                   <select id="default-theme-select" style="max-width:160px">
                     <option value="" data-i18n="settings.admin.no_theme">None (user's choice)</option>
-                    <option value="haven">Haven</option>
+                    <option value="haven">RKlick Workspace</option>
                     <option value="rklick-dark">RKlick Dark</option>
                     <option value="rklick-light">RKlick Light</option>
-                    <option value="haven">Haven (Classic)</option>
+                    <option value="haven">RKlick Workspace (Classic)</option>
                     <option value="discord">Discord</option>
                     <option value="matrix">Matrix</option>
                     <option value="tron">Tron</option>
@@ -4140,7 +4116,7 @@
                     <option value="ko">한국어</option>
                   </select>
                 </label>
-                <small class="settings-hint" data-i18n="settings.admin.default_locale_hint">New users see Haven in this
+                <small class="settings-hint" data-i18n="settings.admin.default_locale_hint">New users see RKlick Workspace in this
                   language on first visit. They can still pick their own.</small>
                 <label class="select-row" style="margin-top:8px">
                   <span data-i18n="settings.admin.welcome_message">Welcome Message</span>
@@ -4174,7 +4150,7 @@
                 </div>
                 <small class="settings-hint" data-i18n="settings.admin.member_defaults.push_hint">Everyone gets the
                   saved defaults once more at their next load, but only for settings they never changed: ones still at
-                  Haven's default or at the previous shared default.</small>
+                  RKlick's default or at the previous shared default.</small>
               </div>
 
               <!-- Custom Themes -->
@@ -4241,7 +4217,7 @@
                   Service</span></h5>
               <small class="settings-hint" data-i18n="settings.admin.custom_tos_hint">Add custom terms that appear
                 before the default ToS on the login page. Supports plain text. Leave empty to show only the default
-                Haven ToS.</small>
+                RKlick Workspace ToS.</small>
               <textarea id="custom-tos-input" class="settings-textarea" rows="6" maxlength="50000"
                 data-i18n-placeholder="settings.admin.custom_tos_placeholder"
                 placeholder="Enter your custom terms of service..."
@@ -4254,7 +4230,7 @@
               <h5 class="settings-section-subtitle">📡 <span data-i18n="settings.admin.connectivity_title">Voice &amp;
                   Connectivity</span></h5>
               <small class="settings-hint" data-i18n="settings.admin.connectivity_hint">STUN/TURN servers let voice and
-                screen share connect between users on different networks. Leave blank to use Haven's built-in STUN pool.
+                screen share connect between users on different networks. Leave blank to use RKlick's built-in STUN pool.
                 If users outside your local network get stuck on "ICE: Connecting...", set your own servers
                 here.</small>
               <label class="toggle-row" style="margin-top:8px">
@@ -4329,7 +4305,7 @@
                   <label class="large-server-choice">
                     <input type="radio" name="voice-relay-mode" value="builtin">
                     <span><strong data-i18n="settings.admin.large_server.mode_builtin">Built-in relay</strong>
-                      <small data-i18n="settings.admin.large_server.mode_builtin_hint">Runs inside Haven. Nothing else
+                      <small data-i18n="settings.admin.large_server.mode_builtin_hint">Runs inside RKlick Workspace. Nothing else
                         to install: open one port and switch it on. Recommended.</small></span>
                   </label>
                   <label class="large-server-choice large-server-choice-disabled">
@@ -4357,7 +4333,7 @@
                       data-i18n="settings.admin.large_server.detect">Detect</button>
                   </label>
                   <small class="settings-hint" data-i18n="settings.admin.large_server.address_hint">Where people connect
-                    to reach the relay: this server's public IP address or domain name. Leave it empty and Haven works
+                    to reach the relay: this server's public IP address or domain name. Leave it empty and RKlick Workspace works
                     it out when the relay starts. Everyone in a relayed call can see this address (and, so people on
                     your own network connect directly, the server's local address), as with any voice server; a server
                     hidden behind a proxy is not hidden from them.</small>
@@ -4380,7 +4356,7 @@
                 </div>
                 <div class="large-server-install" id="voice-relay-install" style="display:none">
                   <small class="settings-hint" data-i18n="settings.admin.large_server.install_hint">The relay is not
-                    installed on this server yet. Installing it downloads about 10 MB, once; Haven updates keep it. It
+                    installed on this server yet. Installing it downloads about 10 MB, once; RKlick Workspace updates keep it. It
                     works on Windows, Linux (including Raspberry Pi and Docker) and Apple Silicon Macs.</small>
                   <div style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap">
                     <button type="button" class="btn-sm btn-accent" id="voice-relay-install-btn"
@@ -4693,7 +4669,7 @@
                   data-i18n="settings.admin.oidc_group">Single sign-on (OIDC)</span></small>
               <small class="settings-hint" style="display:block" data-i18n-html="settings.admin.oidc_desc">Let members
                 sign in with an account from your own identity provider (Authentik, Keycloak, Authelia, Auth0 and
-                anything else that speaks OpenID Connect) instead of a Haven password. Fill in the issuer address and
+                anything else that speaks OpenID Connect) instead of a RKlick Workspace password. Fill in the issuer address and
                 client ID here, then put the client secret in your .env file as OIDC_CLIENT_SECRET and restart. The
                 secret is deliberately kept out of the database so your backups never carry it. Register this address
                 with your provider as the redirect URI:
@@ -4729,11 +4705,11 @@
                   spellcheck="false" autocomplete="off" style="flex:1">
               </label>
               <label class="toggle-row" style="margin-top:6px">
-                <span data-i18n="settings.admin.oidc_create_users_label">Create a Haven account on first sign-in</span>
+                <span data-i18n="settings.admin.oidc_create_users_label">Create a RKlick account on first sign-in</span>
                 <input type="checkbox" id="oidc-create-users" checked>
               </label>
               <small class="settings-hint" style="display:block" data-i18n="settings.admin.oidc_create_users_hint">Off
-                means only people who already have a Haven account linked to your provider can sign in this way. Since
+                means only people who already have a RKlick account linked to your provider can sign in this way. Since
                 linking an existing account is not built yet, leaving this off will turn away everyone new.</small>
               <div id="oidc-secret-warning" class="settings-hint"
                 style="display:none;margin-top:6px;color:var(--warning,#e0a800)"
@@ -4743,10 +4719,10 @@
               <small class="settings-group-label" style="margin-top:8px;display:block">🔗 <span
                   data-i18n="settings.admin.referrer_policy_group">Referrer configuration</span></small>
               <small class="settings-hint" style="display:block" data-i18n="settings.admin.referrer_policy_desc">Sets
-                the Referrer-Policy header Haven sends to browsers, which controls how much of the current page's
+                the Referrer-Policy header RKlick Workspace sends to browsers, which controls how much of the current page's
                 address is shared when the browser loads resources or follows links to other sites. The recommended
                 options cover almost every server; the advanced policies are standard browser values left to your
-                discretion. Policies that would send the full page address to other sites are not offered, because Haven
+                discretion. Policies that would send the full page address to other sites are not offered, because RKlick Workspace
                 invite links live in that address.</small>
               <ul class="settings-hint" style="margin:6px 0 0;padding-left:20px">
                 <li data-i18n-html="settings.admin.referrer_policy_opt_same"><strong>Same-Origin (default):</strong>
@@ -4755,7 +4731,7 @@
                   <strong>No-Referrer:</strong> shares nothing anywhere, not even within this server.</li>
                 <li style="margin-top:4px" data-i18n-html="settings.admin.referrer_policy_opt_default">
                   <strong>Strict-Origin-When-Cross-Origin:</strong> within this server, shares the full address; to
-                  other sites, shares only the origin. This was Haven's default before 3.41.0. Pick it to go back to the
+                  other sites, shares only the origin. This was RKlick's default before 3.41.0. Pick it to go back to the
                   old behaviour.</li>
               </ul>
               <small class="settings-hint" style="display:block;margin-top:6px"
@@ -4771,7 +4747,7 @@
                     </option>
                     <option value="no-referrer" data-i18n="settings.admin.referrer_no_referrer">No-Referrer</option>
                     <option value="strict-origin-when-cross-origin"
-                      data-i18n="settings.admin.referrer_strict_cross_origin">Strict-Origin-When-Cross-Origin (Haven's
+                      data-i18n="settings.admin.referrer_strict_cross_origin">Strict-Origin-When-Cross-Origin (RKlick's
                       pre-3.41.0 default)</option>
                   </optgroup>
                   <optgroup label="Advanced: use at your own discretion"
@@ -4784,7 +4760,7 @@
               </label>
               <small class="settings-group-label" style="margin-top:14px;display:block">🖼️ <span
                   data-i18n="settings.admin.media_proxy_group">Image privacy</span></small>
-              <small class="settings-hint" style="display:block" data-i18n="settings.admin.media_proxy_desc">Haven
+              <small class="settings-hint" style="display:block" data-i18n="settings.admin.media_proxy_desc">RKlick Workspace
                 fetches images from other sites itself and serves them from its own cache, so your members' browsers
                 never contact those sites. With this off, anyone who posts an image link collects the IP address and
                 browser details of everyone who scrolls past it, without a single click. It also means embeds keep
@@ -4795,9 +4771,18 @@
                 <input type="checkbox" id="media-proxy-enabled">
               </label>
               <div id="media-cache-stats" class="settings-hint" style="margin-top:4px"></div>
+              <div id="block-screenshots-group" style="display:none">
+                <small class="settings-group-label" style="margin-top:14px;display:block">🛡️ <span
+                    data-i18n="settings.admin.block_screenshots_group">Screenshot &amp; capture protection</span></small>
+                <small class="settings-hint" style="display:block" data-i18n="settings.admin.block_screenshots_desc">Prevents moderators and members from capturing screenshots, printing/exporting PDFs, or saving media in the web &amp; desktop app, blurs content when the window loses focus, and overlays a traceable user watermark. Only the workspace administrator is exempt. Note: browsers cannot block external OS/hardware cameras.</small>
+                <label class="toggle-row" style="margin-top:8px">
+                  <span data-i18n="settings.admin.block_screenshots_label">Block screenshots for moderators &amp; members</span>
+                  <input type="checkbox" id="block-screenshots-enabled">
+                </label>
+              </div>
               <small class="settings-group-label" style="margin-top:14px;display:block">🎙️ <span
                   data-i18n="settings.admin.voice_privacy_group">Voice privacy</span></small>
-              <small class="settings-hint" style="display:block" data-i18n="settings.admin.voice_relay_desc">Haven voice
+              <small class="settings-hint" style="display:block" data-i18n="settings.admin.voice_relay_desc">RKlick Workspace voice
                 is peer-to-peer, so by default everyone in a call can see everyone else's IP address. It is how the
                 connection is made, it needs no clicking, and nobody is told it happened. Relay-only mode routes all
                 voice through your TURN server instead, so participants only ever see the TURN server's address. This
@@ -4811,16 +4796,16 @@
                   data-i18n="settings.admin.fcm_privacy_group">FCM Privacy</span></small>
               <small class="settings-hint" style="display:block" data-i18n-html="settings.admin.fcm_desc">FCM (Firebase
                 Cloud Messaging) is Google's system for delivering push notifications to Android phones. It's what wakes
-                your phone when you receive a new message while Haven is closed. This means that all notifications
-                (including your Haven username, channel name and message content) sent to your Android phone have to
+                your phone when you receive a new message while RKlick Workspace is closed. This means that all notifications
+                (including your RKlick Workspace username, channel name and message content) sent to your Android phone have to
                 pass through Google's servers to reach your phone.<br><br>While this may be fine for most users, some
                 may prefer to keep Google completely out of the equation. <a href="https://unifiedpush.org"
                   target="_blank" rel="noopener">UnifiedPush</a> is a decentralized notification standard that supports
-                several notification apps, and if a UnifiedPush compatible app is installed on your phone, Haven Mobile
+                several notification apps, and if a UnifiedPush compatible app is installed on your phone, RKlick Workspace Mobile
                 will prioritize it over FCM.</small>
               <small class="settings-hint" style="display:block;margin-top:8px"
                 data-i18n-html="settings.admin.fcm_note"><strong>Dangerous Action Warning: Before disabling this, please
-                  ensure every member in your Haven server including yourself has a UnifiedPush compatible app installed
+                  ensure every member in your RKlick Workspace including yourself has a UnifiedPush compatible app installed
                   on their phone. Otherwise, some members of your server will not receive any mobile
                   notifications.</strong></small>
               <label class="toggle-row" style="margin-top:8px">
@@ -4828,7 +4813,7 @@
                 <input type="checkbox" id="fcm-enabled">
               </label>
               <small class="settings-hint" style="display:block;margin-top:8px"
-                data-i18n="settings.admin.fcm_hide_note">Updated Haven apps get encrypted pushes, so Google, Apple and
+                data-i18n="settings.admin.fcm_hide_note">Updated RKlick Workspace apps get encrypted pushes, so Google, Apple and
                 the push relay only see a sealed blob. Older apps cannot read those, so with this on they only show "New
                 message". Turn it off and older apps get the message text, which then passes through Google, Apple and
                 the push relay.</small>
@@ -4846,7 +4831,7 @@
               <small class="settings-hint" style="display:block" data-i18n="settings.admin.automod_desc">Checks the
                 links in messages, edits, DMs, profiles and channel topics against a domain policy you control. Blocked
                 content is rejected before it is saved, so it never reaches anyone else. This matters more than it
-                sounds: Haven renders linked images and link previews directly from the other site, so a hostile link
+                sounds: RKlick Workspace renders linked images and link previews directly from the other site, so a hostile link
                 exposes the IP address of everyone who scrolls past it, not just whoever clicks.</small>
               <label class="toggle-row" style="margin-top:8px">
                 <span data-i18n="settings.admin.automod_enabled">Enabled</span>
@@ -5258,13 +5243,13 @@
               <small class="settings-group-label" style="margin-top:14px;display:block">🔄 <span
                   data-i18n="settings.admin.emoji_auto_update_group">Built-in emoji updates</span></small>
               <small class="settings-hint" style="display:block" data-i18n="settings.admin.emoji_auto_update_desc">Allow
-                Haven to check Unicode.org for new emoji standards. This check is only performed at server boot, and
+                RKlick Workspace to check Unicode.org for new emoji standards. This check is only performed at server boot, and
                 only when the current standard file on disk was created over a month ago. If a new standard is
-                available, Haven will automatically download the emoji pack and regenerate all your built-in emojis
+                available, RKlick Workspace will automatically download the emoji pack and regenerate all your built-in emojis
                 based on the new standard. This does not affect your custom emojis in any way.</small>
               <small class="settings-hint" style="display:block;margin-top:6px"
-                data-i18n="settings.admin.emoji_auto_update_disk">When this setting is turned off, Haven will use the
-                latest available standard on disk. If a standard was never downloaded before, Haven will default to
+                data-i18n="settings.admin.emoji_auto_update_disk">When this setting is turned off, RKlick Workspace will use the
+                latest available standard on disk. If a standard was never downloaded before, RKlick Workspace will default to
                 Unicode standard 16.0 which is bundled with the server.</small>
               <label class="toggle-row" style="margin-top:8px">
                 <span data-i18n="settings.admin.emoji_auto_update_label">Enable automatic Unicode.org upgrade</span>
@@ -5273,7 +5258,7 @@
               <small class="settings-hint" style="display:block;margin-top:6px"
                 data-i18n="settings.admin.emoji_auto_update_ps">PS: This feature has nothing to do with emoji styling.
                 That is entirely dependent on your OS, and rendering will vary from machine to machine. This feature
-                only guarantees you'll have the latest available emojis built into your Haven server.</small>
+                only guarantees you'll have the latest available emojis built into your RKlick Workspace.</small>
             </div>
 
             <!-- stickers -->
@@ -5476,7 +5461,7 @@
               style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
               <h5 class="settings-section-subtitle">🛶 <span data-i18n="settings.admin.ferry_title">Ferry (Discord
                   bridge)</span></h5>
-              <small class="settings-hint" data-i18n="settings.admin.ferry_hint">Relay messages between Haven channels
+              <small class="settings-hint" data-i18n="settings.admin.ferry_hint">Relay messages between RKlick Workspace channels
                 and Discord channels. Needs your own Discord bot, which takes about two minutes to create.</small>
               <div style="margin-top:8px;">
                 <button class="btn-sm btn-full btn-accent" id="open-ferry-btn">🛶 <span
@@ -5564,7 +5549,7 @@
                 <small class="settings-hint" style="margin-top:6px;display:block;color:var(--danger,#e84a4a)"
                   data-i18n-html="settings.admin.backup_restore_warning"><strong>Warning:</strong> Restoring overwrites
                   the current server data. The server will restart automatically, so your hosting setup must support
-                  auto-restart (Docker, systemd, the Haven installer service, etc.). The previous database is preserved
+                  auto-restart (Docker, systemd, the RKlick Workspace installer service, etc.). The previous database is preserved
                   as <code>haven.db.pre-restore</code> for one cycle.</small>
               </div>
               <div class="settings-group" style="margin-top:14px">
@@ -5778,7 +5763,7 @@
         <!-- Tab: Upload File -->
         <div id="import-tab-file">
           <p class="settings-hint" style="margin-bottom:10px" data-i18n="modals.discord_import.upload_hint">
-            Upload a Discord export file to import channels and messages into Haven.
+            Upload a Discord export file to import channels and messages into RKlick Workspace.
           </p>
           <div class="import-format-info">
             <div class="import-format-row">
@@ -5815,7 +5800,7 @@
         <div id="import-tab-connect" style="display:none">
           <div id="import-connect-step-token">
             <p class="settings-hint" style="margin-bottom:8px" data-i18n="modals.discord_import.connect_hint">
-              Pull a Discord server's history straight into Haven.
+              Pull a Discord server's history straight into RKlick Workspace.
             </p>
             <div class="import-ferry-box">
               <strong data-i18n="modals.discord_import.ferry_title">🛶 Use your Ferry bot (recommended)</strong>
@@ -5837,13 +5822,13 @@
                   rules don't allow apps to use a personal account this way, so Discord could lock or ban the account
                   you use.</p>
                 <p data-i18n="modals.discord_import.risk_takeover">Anyone who gets your token can take over your Discord
-                  account. Only paste it into a Haven server you run yourself, and never because someone asked you to.
+                  account. Only paste it into a RKlick Workspace you run yourself, and never because someone asked you to.
                 </p>
                 <p data-i18n="modals.discord_import.risk_safer">Your Ferry bot, above, does the same import within
                   Discord's rules.</p>
                 <label class="import-token-risk-ack">
                   <input type="checkbox" id="import-token-risk-ack">
-                  <span data-i18n="modals.discord_import.risk_ack">I understand the risks, and this is my own Haven
+                  <span data-i18n="modals.discord_import.risk_ack">I understand the risks, and this is my own RKlick Workspace
                     server</span>
                 </label>
               </div>
@@ -5873,7 +5858,7 @@
                     <p style="margin-top:4px" data-i18n="modals.discord_import.restart_hint">Restart Discord, then
                       follow the steps above.</p>
                     <p class="muted-text" style="margin-top:8px">⚠️ <span
-                        data-i18n="modals.discord_import.token_warning">Your token is like a password. Haven uses it
+                        data-i18n="modals.discord_import.token_warning">Your token is like a password. RKlick Workspace uses it
                         only for this import and never stores it.</span></p>
                   </div>
                 </details>
@@ -5939,7 +5924,7 @@
         <div class="import-channel-list" id="import-channel-list"></div>
         <label style="display:flex;align-items:center;gap:6px;margin-top:10px;cursor:pointer"><input type="checkbox"
             id="import-copy-files" checked> <span data-i18n="modals.discord_import.copy_files">Copy pictures and files
-            into Haven</span></label>
+            into RKlick Workspace</span></label>
         <p class="settings-hint" style="margin:2px 0 0" data-i18n="modals.discord_import.copy_files_hint">Discord's
           links to them stop working after about a day. This uses disk space on this server, and anything over the
           upload size limit stays a link.</p>
@@ -7490,7 +7475,7 @@
       <p style="color:var(--text-muted);font-size:0.75rem;line-height:1.5;margin:0 0 20px;"
         data-i18n-html="modals.push_error.recommendation">
         <strong>Recommended:</strong> Google Chrome, Microsoft Edge, or Opera on desktop.<br>
-        iOS requires Safari 16.4+ with Haven added to your Home Screen.
+        iOS requires Safari 16.4+ with RKlick Workspace added to your Home Screen.
       </p>
       <button class="btn-accent" id="push-error-dismiss-btn"
         style="width:100%;padding:10px;font-size:0.875rem;font-weight:600;" data-i18n="modals.push_error.got_it">Got
@@ -7523,8 +7508,8 @@
       <div class="android-beta-promo-icon">📱</div>
       <span class="android-beta-promo-badge" data-i18n="modals.android_beta.badge"
         style="background:var(--accent-bright,#4caf50)">NOW AVAILABLE</span>
-      <h3 class="android-beta-promo-title"><span data-i18n="modals.android_beta.title">Amni-Haven Android</span></h3>
-      <p class="android-beta-promo-subtitle" data-i18n="modals.android_beta.subtitle">A native Android app for Haven,
+      <h3 class="android-beta-promo-title"><span data-i18n="modals.android_beta.title">Amni-RKlick Workspace Android</span></h3>
+      <p class="android-beta-promo-subtitle" data-i18n="modals.android_beta.subtitle">A native Android app for RKlick Workspace,
         built from the ground up by Amnibro!</p>
       <ul class="android-beta-promo-features">
         <li><span class="promo-check">✓</span> <span data-i18n="modals.android_beta.feature_native">Native Android
@@ -7534,7 +7519,7 @@
         <li><span class="promo-check">✓</span> <span data-i18n="modals.android_beta.feature_chat">Full chat &amp; voice
             support</span></li>
         <li><span class="promo-check">✓</span> <span data-i18n="modals.android_beta.feature_built">Built from the ground
-            up for Haven</span></li>
+            up for RKlick Workspace</span></li>
       </ul>
       <p class="android-beta-promo-note" data-i18n="modals.android_beta.note">Available now on Google Play:</p>
       <div class="android-beta-form">
@@ -7544,7 +7529,7 @@
             on Google Play</span></a>
       </div>
       <p class="android-beta-promo-credit" data-i18n-html="modals.android_beta.credit">Built with ❤️ by
-        <strong>Amnibro</strong>. Thank you for your incredible work on the Amni-Haven Android app!</p>
+        <strong>Amnibro</strong>. Thank you for your incredible work on the Amni-RKlick Workspace Android app!</p>
       <div class="android-beta-promo-actions">
         <button id="android-beta-later" class="btn android-beta-promo-later"
           data-i18n="modals.android_beta.later_btn">Maybe later</button>
@@ -7559,7 +7544,7 @@
   <div class="modal-overlay" id="desktop-promo-modal" style="display:none">
     <div class="modal desktop-promo">
       <div class="desktop-promo-icon">🖥️</div>
-      <h3 class="desktop-promo-title"><span data-i18n="modals.desktop_promo.title">Haven Desktop App</span> <span
+      <h3 class="desktop-promo-title"><span data-i18n="modals.desktop_promo.title">RKlick Desktop App</span> <span
           class="desktop-promo-badge" data-i18n="modals.desktop_promo.badge">BETA</span></h3>
       <p class="desktop-promo-subtitle" data-i18n="modals.desktop_promo.subtitle">Now available for your platform!</p>
       <ul class="desktop-promo-features">
@@ -7576,7 +7561,7 @@
       <div class="desktop-promo-actions">
         <a id="desktop-promo-install" class="btn btn-accent desktop-promo-install"
           href="https://haven-app.com/#download" target="_blank" rel="noopener">⬇ <span
-            data-i18n="modals.desktop_promo.install_btn">Install Haven</span></a>
+            data-i18n="modals.desktop_promo.install_btn">Install RKlick Workspace</span></a>
         <button id="desktop-promo-later" class="btn desktop-promo-later"
           data-i18n="modals.desktop_promo.later_btn">Maybe later</button>
       </div>
@@ -7594,7 +7579,7 @@
         title="Close">&times;</button>
       <div class="donors-heart-icon">❤️</div>
       <h2 class="donors-title" data-i18n="modals.donors.title">Thank You</h2>
-      <p class="donors-subtitle" data-i18n="modals.donors.subtitle">Haven is built with love and kept alive by the
+      <p class="donors-subtitle" data-i18n="modals.donors.subtitle">RKlick Workspace is built with love and kept alive by the
         generosity of people like you. Every donation, big or small, means the world.</p>
 
       <div class="donors-sort-toggle" id="donors-sort-toggle" style="display:none">
@@ -7622,7 +7607,7 @@
         don't see your name, it'll be in the next update!</p>
 
       <a href="https://ko-fi.com/ancsemi" target="_blank" rel="noopener noreferrer" class="donors-kofi-btn">
-        <span>☕ <span data-i18n="modals.donors.kofi_btn">Support Haven on Ko-fi</span></span>
+        <span>☕ <span data-i18n="modals.donors.kofi_btn">Support RKlick Workspace on Ko-fi</span></span>
       </a>
     </div>
   </div>

@@ -178,6 +178,7 @@ module.exports = function register(socket, ctx) {
       'media_proxy_enabled', // (v3.43.0) server-side fetch + cache for remote images
       'fcm_enabled', // admin gate for Google FCM mobile push; off = FCM sends skipped (web-push unaffected)
       'fcm_hide_content',
+      'block_screenshots', // admin-only: deter/block screenshots & capture for moderators and members
       'unicode_emoji_auto_update' // monthly refresh of the built-in emoji set from unicode.org, opt-in
     ];
     if (!allowedKeys.includes(key)) return;
@@ -203,6 +204,12 @@ module.exports = function register(socket, ctx) {
     if (key === 'media_proxy_enabled' && !['true', 'false'].includes(value)) return;
     if (key === 'fcm_enabled' && !['true', 'false'].includes(value)) return;
     if (key === 'fcm_hide_content' && !['true', 'false'].includes(value)) return;
+    if (key === 'block_screenshots') {
+      if (!socket.user.isAdmin) {
+        return socket.emit('error-msg', 'Only the workspace administrator can change screenshot protection');
+      }
+      if (!['true', 'false'].includes(value)) return;
+    }
     if (key === 'unicode_emoji_auto_update' && !['true', 'false'].includes(value)) return;
     if (key === 'automod_link_mode' && !['off', 'allowlist', 'blocklist'].includes(value)) return;
     if (key === 'automod_link_exempt_level') {
