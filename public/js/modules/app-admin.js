@@ -374,6 +374,7 @@ async _wizardCheckPort() {
     },
 
     _applyServerSettings() {
+      this._applyScreenshotProtection?.();
       // Don't overwrite admin form inputs when settings modal is open (user may be editing)
       const modalOpen = document.getElementById('settings-modal')?.style.display === 'flex';
 
@@ -393,7 +394,6 @@ async _wizardCheckPort() {
         // Auto-mod controls apply immediately rather than through the Save flow,
         // so they only need populating here. (v3.42.0)
         if (typeof this._applyAutomodSettings === 'function') this._applyAutomodSettings();
-        this._applyScreenshotProtection?.();
         const nameInput = document.getElementById('server-name-input');
         if (nameInput && this.serverSettings.server_name !== undefined) {
           nameInput.value = this.serverSettings.server_name || '';

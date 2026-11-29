@@ -3,6 +3,10 @@
 // Handles incoming push events and notification click actions
 // ═══════════════════════════════════════════════════════════
 
+self.addEventListener('install', () => {
+  self.skipWaiting();
+});
+
 self.addEventListener('push', (event) => {
   if (!event.data) return;
 
@@ -10,10 +14,10 @@ self.addEventListener('push', (event) => {
   try {
     payload = event.data.json();
   } catch {
-    payload = { title: 'Haven', body: event.data.text() };
+    payload = { title: 'RKlick Workspace', body: event.data.text() };
   }
 
-  const title = payload.title || 'Haven';
+  const title = payload.title || 'RKlick Workspace';
   const options = {
     body: payload.body || '',
     icon: payload.icon || '/icon-192.svg',

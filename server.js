@@ -539,6 +539,7 @@ function userHasPermission(userId, permission) {
       JOIN roles r ON rp.role_id = r.id
       JOIN user_roles ur ON r.id = ur.role_id
       WHERE ur.user_id = ? AND rp.permission = ? AND rp.allowed = 1
+        AND r.scope = 'server' AND ur.channel_id IS NULL
       LIMIT 1
     `).get(userId, permission);
     return !!row;
@@ -705,6 +706,7 @@ app.use('/games/roms', express.static(GAMES_ROMS_DIR, { dotfiles: 'deny', maxAge
 
 // ── Static files with caching ────────────────────────────
 app.use(express.static(path.join(__dirname, 'public'), {
+  index: false,           // let app.get('/') serve index.html with no-cache & ?v= busting
   dotfiles: 'deny',       // block .env, .git, etc.
   etag: true,             // ETag for conditional requests
   lastModified: true,     // Last-Modified header
@@ -1160,19 +1162,19 @@ app.post('/api/tunnel/sync', express.json(), async (req, res) => {
   }
 });
 
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
+const BOOT_ASSET_VERSION = `${require('./package.json').version}-${Date.now().toString(36)}`;
 
-app.get('/app', (req, res) => {
-  res.setHeader('Cache-Control', 'no-cache');
-  // Inject current version into cache-busting query strings so client
-  // assets are never served stale after an update (especially in Electron).
-  const ver = require('./package.json').version;
-  let html = fs.readFileSync(path.join(__dirname, 'public', 'app.html'), 'utf8');
-  html = html.replace(/(\?v=)[^"']*/g, `$1${ver}`);
+function sendVersionedHtml(res, filename) {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  let html = fs.readFileSync(path.join(__dirname, 'public', filename), 'utf8');
+  html = html.replace(/(\?v=)[^"']*/g, `$1${BOOT_ASSET_VERSION}`);
   res.type('html').send(html);
-});
+}
+
+app.get('/', (req, res) => sendVersionedHtml(res, 'index.html'));
+app.get('/index.html', (req, res) => res.redirect(302, '/'));
+app.get('/app', (req, res) => sendVersionedHtml(res, 'app.html'));
+app.get('/app.html', (req, res) => res.redirect(302, '/app'));
 
 // ── Vanity invite link (/invite/:code) ────────────────
 // The answer is the same redirect whether or not the code exists, so this
@@ -3087,13 +3089,18 @@ if (useSSL) {
       next();
     });
     setInterval(() => { const now = Date.now(); for (const [ip, t] of redirectHits) { const f = t.filter(x => now - x < 60000); if (!f.length) redirectHits.delete(ip); else redirectHits.set(ip, f); } }, 5 * 60 * 1000);
-    // Only redirect to our own host (prevent open redirect)
-    const safePort = parseInt(process.env.PORT || 3000);
+    // Only redirect to our own host (prevent open redirect / Host header injection)
+    const safePort = parseInt(process.env.PORT || 3000, 10);
+    let configuredHost = '';
+    if (process.env.PUBLIC_URL) {
+      try { configuredHost = new URL(process.env.PUBLIC_URL).hostname; } catch { /* ignore invalid PUBLIC_URL */ }
+    }
     httpRedirect.all('*', (req, res) => {
-      // Sanitize: only allow path portion, strip host manipulation
-      const safePath = (req.url || '/').replace(/[\r\n]/g, '');
-      const host = (req.headers.host || `localhost:${safePort}`).replace(/:\d+$/, '') + ':' + safePort;
-      res.redirect(301, `https://${host}${safePath}`);
+      let safePath = (req.url || '/').replace(/[\r\n]/g, '');
+      if (!safePath.startsWith('/') || safePath.startsWith('//')) safePath = '/';
+      const rawHost = (req.headers.host || '').split(':')[0].trim();
+      const host = configuredHost || (/^[a-zA-Z0-9.-]+$/.test(rawHost) ? rawHost : 'localhost');
+      res.redirect(301, `https://${host}:${safePort}${safePath}`);
     });
     const HTTP_REDIRECT_PORT = safePort + 1; // 3001
     const httpRedirectServer = createServer(httpRedirect);

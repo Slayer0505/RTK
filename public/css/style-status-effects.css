@@ -523,7 +523,7 @@
 .restore-progress-fill {
   height: 100%;
   width: 0;
-  background: var(--accent, #6b4fdb);
+  background: var(--accent, #2f4ec9);
   border-radius: 0.375rem;
   transition: width 0.3s ease;
 }

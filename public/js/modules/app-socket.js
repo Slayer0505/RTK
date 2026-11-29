@@ -292,6 +292,7 @@ _listenSession() {
     this._syncAddAllMembersRow();
     document.getElementById('admin-mod-panel').style.display = (canModerate || this._hasAnyAdminSettingsAccess()) ? 'block' : 'none';
     document.getElementById('sidebar-members-btn').style.display = (this.user.isAdmin || canModerate || this._hasPerm('view_all_members') || this._hasPerm('view_channel_members')) ? '' : 'none';
+    this._applyScreenshotProtection?.();
   });
 
   // Roles updated (from admin assigning/revoking, or editing a role we hold)
@@ -323,6 +324,7 @@ _listenSession() {
     document.getElementById('sidebar-members-btn').style.display = (this.user.isAdmin || canModerate || this._hasPerm('view_all_members') || this._hasPerm('view_channel_members')) ? '' : 'none';
     document.getElementById('sidebar-invite-panel').style.display = canCreateInvites ? 'block' : 'none';
     this._syncAddAllMembersRow();
+    this._applyScreenshotProtection?.();
     this._showToast(t('toasts.roles_updated'), 'info');
   });
 

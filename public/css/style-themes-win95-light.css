@@ -786,7 +786,7 @@ input[type="range"]:not(.rgb-slider)::-webkit-slider-thumb {
   width: 0.875rem;
   height: 0.875rem;
   border-radius: 50%;
-  background: var(--accent, #7c5cfc);
+  background: var(--accent, #2f4ec9);
   border: 2px solid rgba(255,255,255,0.3);
   cursor: pointer;
   margin-top: calc((var(--track-h, 0.375rem) - 0.875rem) / 2 - 0.0625rem);
@@ -795,7 +795,7 @@ input[type="range"]:not(.rgb-slider)::-moz-range-thumb {
   width: 0.875rem;
   height: 0.875rem;
   border-radius: 50%;
-  background: var(--accent, #7c5cfc);
+  background: var(--accent, #2f4ec9);
   border: 2px solid rgba(255,255,255,0.3);
   cursor: pointer;
 }

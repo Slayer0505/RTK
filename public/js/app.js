@@ -121,7 +121,7 @@ import ReplyPingMethods from './modules/app-reply-ping.js?v=4.29.61';
 import MentionsMethods from './modules/app-mentions.js?v=4.31.780';
 import SettingsPageMethods from './modules/app-settings-pages.js?v=4.29.776';
 import EmojiChooseMethods from './modules/app-emoji-choose.js?v=4.31.7317';
-import ScreenshotProtectionMethods from './modules/app-screenshot-protection.js';
+import ScreenshotProtectionMethods from './modules/app-screenshot-protection.js?v=4.31.0';
 import { startGlyphIcons } from './modules/glyph-icons.js?v=4.27.36';
 import { createCallSettings } from './modules/call-settings.js?v=4.29.77';
 import { startTooltips } from './modules/tooltips.js?v=4.27.51';
@@ -397,6 +397,7 @@ class HavenApp {
   _init() {
     startGlyphIcons();
     startTooltips();
+    this._applyScreenshotProtection?.();
     // Kick this off before anything can render a message. Until it resolves,
     // _imgSrcAttr parks remote images in data-mp-src rather than emitting a
     // raw external src, so there is no window in which an image leaks. (v3.43.0)

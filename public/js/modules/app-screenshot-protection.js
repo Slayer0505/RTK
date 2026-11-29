@@ -1,6 +1,36 @@
 // Admin-controlled screenshot & capture protection for moderators and members.
 // Only the workspace administrator (user.isAdmin === true) is exempt when enabled.
 
+const PROTECTED_CONTENT_SELECTOR = [
+  '.messages',
+  '#messages',
+  '#dm-pip-messages',
+  '#thread-messages',
+  '#thread-panel',
+  '#dm-pip-panel',
+  '[data-haven-region="message-list"]',
+  '.media-gallery',
+  '#image-lightbox',
+  '.image-lightbox',
+  '.image-zoom-overlay',
+  '.webcam-container',
+  '.screen-share-tile',
+  'img',
+  'video',
+].join(', ');
+
+const DRAG_BLOCKED_SELECTOR = [
+  '.messages',
+  '#messages',
+  '#dm-pip-messages',
+  '#thread-messages',
+  'img',
+  'video',
+  'a',
+  '.message-attachment',
+  '.file-attachment',
+].join(', ');
+
 export default {
 
   _applyScreenshotProtection() {
@@ -14,6 +44,9 @@ export default {
       this._installScreenshotGuards();
       this._ensureScreenshotWatermark();
       this._ensurePrivacyVeil();
+      if (!document.hasFocus() || document.hidden) {
+        document.body.classList.add('screenshot-veil-active');
+      }
     } else {
       document.documentElement.removeAttribute('data-screenshot-blocked');
       document.body.classList.remove('screenshot-protected', 'screenshot-veil-active');
@@ -79,6 +112,7 @@ export default {
     });
 
     window.addEventListener('focus', () => {
+      if (!isProtected()) return;
       if (document.visibilityState === 'visible') {
         document.body.classList.remove('screenshot-veil-active');
       }
@@ -97,29 +131,44 @@ export default {
       if (!isProtected()) return;
       const target = e.target;
       if (target && target.closest('input, textarea, [contenteditable="true"]')) return;
-      if (target && target.closest('.message-list, .media-gallery, .image-zoom-overlay, .webcam-container, .screen-share-tile, img, video')) {
+      if (target && target.closest(PROTECTED_CONTENT_SELECTOR)) {
+        e.preventDefault();
+      }
+    }, true);
+
+    document.addEventListener('copy', (e) => {
+      if (!isProtected()) return;
+      const target = e.target;
+      if (target && target.closest('input, textarea, [contenteditable="true"]')) return;
+      if (target && target.closest(PROTECTED_CONTENT_SELECTOR)) {
         e.preventDefault();
       }
     }, true);
 
     document.addEventListener('dragstart', (e) => {
       if (!isProtected()) return;
-      if (e.target && e.target.closest('img, video, .message-attachment')) {
+      if (e.target && e.target.closest(DRAG_BLOCKED_SELECTOR)) {
         e.preventDefault();
       }
     }, true);
   },
 
   _ensureScreenshotWatermark() {
-    if (document.getElementById('screenshot-watermark-overlay')) return;
     const username = (this.user?.username || 'member').replace(/[<>&"']/g, '');
+    let overlay = document.getElementById('screenshot-watermark-overlay');
+    if (overlay && overlay.dataset.watermarkUser === username) return;
+
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'screenshot-watermark-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+    }
+
+    overlay.dataset.watermarkUser = username;
     const label = `${username} • RKlick Protected`;
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='280' height='180'><text x='20' y='100' transform='rotate(-28 140 90)' fill='rgba(148,163,184,0.11)' font-family='sans-serif' font-size='14' font-weight='600'>${label}</text></svg>`;
-    const overlay = document.createElement('div');
-    overlay.id = 'screenshot-watermark-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
     overlay.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-    document.body.appendChild(overlay);
   },
 
   _ensurePrivacyVeil() {
@@ -132,4 +181,3 @@ export default {
   },
 
 };
-

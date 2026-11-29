@@ -266,11 +266,7 @@ html.lite-mode :is(.lp-image, .lp-avatar, .lp-play, .link-preview-gallery) {
 .a11y-reset-btn:disabled { opacity: 0.5; cursor: default; }
 
 /* ── Admin-only screenshot & capture protection ─────────── */
-body.screenshot-protected .message-list,
-body.screenshot-protected .media-gallery,
-body.screenshot-protected .image-zoom-overlay,
-body.screenshot-protected .webcam-container,
-body.screenshot-protected .screen-share-tile {
+:is(body.screenshot-protected, :root[data-screenshot-blocked="true"] body) :is(.messages, #messages, #dm-pip-messages, #thread-messages, #thread-panel, #dm-pip-panel, [data-haven-region="message-list"], .media-gallery, #image-lightbox, .image-lightbox, .image-zoom-overlay, .webcam-container, .screen-share-tile) {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -322,8 +318,7 @@ body.screenshot-protected.screenshot-veil-active #screenshot-privacy-veil {
 }
 
 @media print {
-  body.screenshot-protected #app,
-  body.screenshot-protected .modal-overlay {
+  body.screenshot-protected > :not(#screenshot-privacy-veil) {
     display: none !important;
   }
   body.screenshot-protected::after {
