@@ -165,34 +165,34 @@
     // Tab branding for the login page (issue #5284). Mirrors what the
     // authenticated app does so multi-server tabs stay distinguishable
     // even before signing in.
-    if (d.server_name && d.server_name.toLowerCase() !== 'haven') {
-      document.title = `Haven: ${d.server_name}`;
-    }
-    if (d.server_icon) {
-      let link = document.querySelector('link[rel="icon"]');
-      if (!link) {
-        link = document.createElement('link');
-        link.rel = 'icon';
-        document.head.appendChild(link);
+      if (d.server_name && d.server_name.toLowerCase() !== 'haven' && d.server_name.toLowerCase() !== 'rklick') {
+        document.title = `RKlick | ${d.server_name}`;
       }
-      link.removeAttribute('type');
-      link.href = d.server_icon;
-    }
-    if (d.custom_tos) {
-      const section = document.getElementById('custom-tos-section');
-      const content = document.getElementById('custom-tos-content');
-      if (section && content) {
-        // Render as plain text with paragraph breaks
-        content.innerHTML = d.custom_tos.split(/\n\n+/).map(p =>
-          '<p>' + p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>') + '</p>'
-        ).join('');
-        section.style.display = 'block';
+      if (d.server_icon) {
+        let link = document.querySelector('link[rel="icon"]');
+        if (!link) {
+          link = document.createElement('link');
+          link.rel = 'icon';
+          document.head.appendChild(link);
+        }
+        link.removeAttribute('type');
+        link.href = d.server_icon;
       }
-    }
-  }).catch((err) => { console.warn('[Auth] could not load the public config', err); });
+      if (d.custom_tos) {
+        const section = document.getElementById('custom-tos-section');
+        const content = document.getElementById('custom-tos-content');
+        if (section && content) {
+          // Render as plain text with paragraph breaks
+          content.innerHTML = d.custom_tos.split(/\n\n+/).map(p =>
+            '<p>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') + '</p>'
+          ).join('');
+          section.style.display = 'block';
+        }
+      }
+    }).catch((err) => { console.warn('[Auth] could not load the public config', err); });
 
   // ── EULA ─────────────────────────────────────────────
-  const ageCheckbox  = document.getElementById('age-checkbox');
+  const ageCheckbox = document.getElementById('age-checkbox');
   const eulaCheckbox = document.getElementById('eula-checkbox');
   const eulaModal = document.getElementById('eula-modal');
   const eulaLink = document.getElementById('eula-link');
@@ -203,7 +203,7 @@
   // Restore EULA acceptance from localStorage (v2.0 requires re-acceptance)
   if (localStorage.getItem('haven_eula_accepted') === '2.0') {
     eulaCheckbox.checked = true;
-    ageCheckbox.checked  = true;
+    ageCheckbox.checked = true;
   }
 
   eulaLink.addEventListener('click', (e) => {
@@ -223,14 +223,14 @@
 
   eulaAcceptBtn.addEventListener('click', () => {
     eulaCheckbox.checked = true;
-    ageCheckbox.checked  = true;
+    ageCheckbox.checked = true;
     localStorage.setItem('haven_eula_accepted', '2.0');
     eulaModal.style.display = 'none';
   });
 
   eulaDeclineBtn.addEventListener('click', () => {
     eulaCheckbox.checked = false;
-    ageCheckbox.checked  = false;
+    ageCheckbox.checked = false;
     localStorage.removeItem('haven_eula_accepted');
     eulaModal.style.display = 'none';
   });
@@ -660,7 +660,7 @@
 
     try {
       const body = useRecall ? { oldPassword: oldPw }
-                             : { newPassword: newPw };
+        : { newPassword: newPw };
       const res = await fetch('/api/auth/change-password-required', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${_pendingForcedChange.token}` },
@@ -716,14 +716,14 @@
     let ssoPollTimer = null;
     let ssoTimeoutTimer = null;
 
-    const ssoConnectBtn   = document.getElementById('sso-connect-btn');
-    const ssoStepServer   = document.getElementById('sso-step-server');
+    const ssoConnectBtn = document.getElementById('sso-connect-btn');
+    const ssoStepServer = document.getElementById('sso-step-server');
     const ssoStepRegister = document.getElementById('sso-step-register');
-    const ssoPreviewAvatar   = document.getElementById('sso-preview-avatar');
+    const ssoPreviewAvatar = document.getElementById('sso-preview-avatar');
     const ssoPreviewUsername = document.getElementById('sso-preview-username');
-    const ssoRegisterBtn  = document.getElementById('sso-register-btn');
-    const ssoBackBtn      = document.getElementById('sso-back-btn');
-    const ssoServerInput  = document.getElementById('sso-server-url');
+    const ssoRegisterBtn = document.getElementById('sso-register-btn');
+    const ssoBackBtn = document.getElementById('sso-back-btn');
+    const ssoServerInput = document.getElementById('sso-server-url');
     const ssoUsernameInput = document.getElementById('sso-username');
 
     // Haven usernames are letters, numbers and underscores. A legacy home
@@ -912,7 +912,7 @@
       if (!ssoProfileData) return showError(t('auth.sso.connect_first'));
 
       const password = document.getElementById('sso-password').value;
-      const confirm  = document.getElementById('sso-confirm').value;
+      const confirm = document.getElementById('sso-confirm').value;
 
       if (!password || !confirm) return showError(t('auth.errors.fill_all_fields'));
       if (password.length < 8) return showError(t('auth.errors.password_too_short'));
@@ -1075,7 +1075,7 @@
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password, eulaVersion: '2.0', ageVerified: true, registrationToken, inviteCode: _pendingInvite, captchaToken: captchaToken || ''})
+        body: JSON.stringify({ username, password, eulaVersion: '2.0', ageVerified: true, registrationToken, inviteCode: _pendingInvite, captchaToken: captchaToken || '' })
       });
 
       const data = await res.json();

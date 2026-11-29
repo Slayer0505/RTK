@@ -7,12 +7,12 @@ function hsvToRgb(h, s, v) {
   h = ((h % 360) + 360) % 360;
   const c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c;
   let r, g, b;
-  if (h < 60)       { r = c; g = x; b = 0; }
+  if (h < 60) { r = c; g = x; b = 0; }
   else if (h < 120) { r = x; g = c; b = 0; }
   else if (h < 180) { r = 0; g = c; b = x; }
   else if (h < 240) { r = 0; g = x; b = c; }
   else if (h < 300) { r = x; g = 0; b = c; }
-  else              { r = c; g = 0; b = x; }
+  else { r = c; g = 0; b = x; }
   return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
 }
 function rgbToHex(r, g, b) { return '#' + [r, g, b].map(c => c.toString(16).padStart(2, '0')).join(''); }
@@ -61,7 +61,7 @@ function generateCustomPalette(h, s, v, vibrancy, lightBase, accent) {
   const vib = Math.max(0, Math.min(1, vibrancy));
   const ac = accent && Number.isFinite(accent.h) && Number.isFinite(accent.s) && Number.isFinite(accent.v) ? accent : { h, s, v };
   const rgb = hsvToRgb(ac.h, ac.s, ac.v);
-  const bgSat  = lightBase ? 0.01 + vib * 0.05 : 0.05 + vib * 0.30;
+  const bgSat = lightBase ? 0.01 + vib * 0.05 : 0.05 + vib * 0.30;
   const bdrSat = lightBase ? 0.02 + vib * 0.08 : 0.05 + vib * 0.25;
 
   let bgPrimary;
@@ -80,38 +80,38 @@ function generateCustomPalette(h, s, v, vibrancy, lightBase, accent) {
   let borderLight;
 
   if (lightBase) {
-    bgPrimary   = hsvToHex(h, bgSat,       0.985);
+    bgPrimary = hsvToHex(h, bgSat, 0.985);
     bgSecondary = hsvToHex(h, bgSat * 0.85, 0.965);
-    bgTertiary  = hsvToHex(h, bgSat * 0.7,  0.945);
-    bgHover     = hsvToHex(h, bgSat * 0.7,  0.925);
-    bgActive    = hsvToHex(h, bgSat * 0.7,  0.900);
-    bgInput     = hsvToHex(h, bgSat,       0.975);
-    bgCard      = hsvToHex(h, bgSat * 0.85, 0.975);
+    bgTertiary = hsvToHex(h, bgSat * 0.7, 0.945);
+    bgHover = hsvToHex(h, bgSat * 0.7, 0.925);
+    bgActive = hsvToHex(h, bgSat * 0.7, 0.900);
+    bgInput = hsvToHex(h, bgSat, 0.975);
+    bgCard = hsvToHex(h, bgSat * 0.85, 0.975);
 
     // Dark text for the light base.
     const txtS = vib * 0.08;
-    txtPri = hsvToHex(h, txtS,        0.18);
+    txtPri = hsvToHex(h, txtS, 0.18);
     txtSec = hsvToHex(h, txtS + 0.02, 0.38);
-    txtMut = hsvToHex(h, txtS,        0.55);
+    txtMut = hsvToHex(h, txtS, 0.55);
 
     // Soft lines like Daylight's; border-light is the lighter one, as in
     // every other theme.
-    border      = hsvToHex(h, bdrSat, 0.86);
+    border = hsvToHex(h, bdrSat, 0.86);
     borderLight = hsvToHex(h, bdrSat, 0.91);
   } else {
     // Text tinting: at high vibrancy, text leans toward the hue.
     const txtS = vib * 0.12;
-    txtPri = hsvToHex(h, txtS,       0.90 + vib * 0.05);
+    txtPri = hsvToHex(h, txtS, 0.90 + vib * 0.05);
     txtSec = hsvToHex(h, txtS + 0.02, 0.62 + vib * 0.05);
-    txtMut = hsvToHex(h, txtS,       0.38 + vib * 0.04);
-    bgPrimary   = hsvToHex(h, bgSat,       0.07 + vib * 0.03);
+    txtMut = hsvToHex(h, txtS, 0.38 + vib * 0.04);
+    bgPrimary = hsvToHex(h, bgSat, 0.07 + vib * 0.03);
     bgSecondary = hsvToHex(h, bgSat * 0.85, 0.09 + vib * 0.04);
-    bgTertiary  = hsvToHex(h, bgSat * 0.7,  0.12 + vib * 0.04);
-    bgHover     = hsvToHex(h, bgSat * 0.7,  0.15 + vib * 0.05);
-    bgActive    = hsvToHex(h, bgSat * 0.7,  0.18 + vib * 0.06);
-    bgInput     = hsvToHex(h, bgSat,       0.05 + vib * 0.03);
-    bgCard      = hsvToHex(h, bgSat * 0.85, 0.08 + vib * 0.04);
-    border      = hsvToHex(h, bdrSat, 0.16 + vib * 0.06);
+    bgTertiary = hsvToHex(h, bgSat * 0.7, 0.12 + vib * 0.04);
+    bgHover = hsvToHex(h, bgSat * 0.7, 0.15 + vib * 0.05);
+    bgActive = hsvToHex(h, bgSat * 0.7, 0.18 + vib * 0.06);
+    bgInput = hsvToHex(h, bgSat, 0.05 + vib * 0.03);
+    bgCard = hsvToHex(h, bgSat * 0.85, 0.08 + vib * 0.04);
+    border = hsvToHex(h, bdrSat, 0.16 + vib * 0.06);
     borderLight = hsvToHex(h, bdrSat, 0.21 + vib * 0.06);
   }
 
@@ -136,32 +136,32 @@ function generateCustomPalette(h, s, v, vibrancy, lightBase, accent) {
   }
 
   return {
-    '--accent':         hsvToHex(ac.h, ac.s, aV),
+    '--accent': hsvToHex(ac.h, ac.s, aV),
     // Black or white button text, whichever reads better, only in light
     // mode: dark Custom and RGB keep the white text they always had.
     ...(lightBase ? { '--accent-text': getAccentTextColor(...hsvToRgb(ac.h, ac.s, aV)) } : {}),
-    '--accent-hover':   hsvToHex(ac.h, Math.max(ac.s - 0.15, 0), Math.min(aV + 0.15, 1)),
-    '--accent-dim':     hsvToHex(ac.h, Math.min(ac.s + 0.1, 1), Math.max(aV - 0.2, 0)),
-    '--accent-glow':    `rgba(${rgb.join(',')}, ${(0.15 + vib * 0.20).toFixed(2)})`,
-    '--bg-primary':     bgPrimary,
-    '--bg-secondary':   bgSecondary,
-    '--bg-tertiary':    bgTertiary,
-    '--bg-hover':       bgHover,
-    '--bg-active':      bgActive,
-    '--bg-input':       bgInput,
-    '--bg-card':        bgCard,
-    '--text-primary':   txtPri,
+    '--accent-hover': hsvToHex(ac.h, Math.max(ac.s - 0.15, 0), Math.min(aV + 0.15, 1)),
+    '--accent-dim': hsvToHex(ac.h, Math.min(ac.s + 0.1, 1), Math.max(aV - 0.2, 0)),
+    '--accent-glow': `rgba(${rgb.join(',')}, ${(0.15 + vib * 0.20).toFixed(2)})`,
+    '--bg-primary': bgPrimary,
+    '--bg-secondary': bgSecondary,
+    '--bg-tertiary': bgTertiary,
+    '--bg-hover': bgHover,
+    '--bg-active': bgActive,
+    '--bg-input': bgInput,
+    '--bg-card': bgCard,
+    '--text-primary': txtPri,
     '--text-secondary': txtSec,
-    '--text-muted':     txtMut,
-    '--text-link':      hsvToHex((ac.h + 180) % 360, 0.5 + vib * 0.2, linkV),
-    '--border':         border,
-    '--border-light':   borderLight,
-    '--success':        hsvToHex(OK_H, 0.55, okV),
-    '--danger':         hsvToHex(BAD_H, 0.70, badV),
-    '--warning':        hsvToHex(WARN_H, 0.75, warnV),
-    '--led-on':         hsvToHex(OK_H, 0.55, 0.72),
-    '--led-off':        '#555',
-    '--led-glow':       `rgba(${hsvToRgb(OK_H, 0.55, 0.72).join(',')}, 0.5)`,
+    '--text-muted': txtMut,
+    '--text-link': hsvToHex((ac.h + 180) % 360, 0.5 + vib * 0.2, linkV),
+    '--border': border,
+    '--border-light': borderLight,
+    '--success': hsvToHex(OK_H, 0.55, okV),
+    '--danger': hsvToHex(BAD_H, 0.70, badV),
+    '--warning': hsvToHex(WARN_H, 0.75, warnV),
+    '--led-on': hsvToHex(OK_H, 0.55, 0.72),
+    '--led-off': '#555',
+    '--led-glow': `rgba(${hsvToRgb(OK_H, 0.55, 0.72).join(',')}, 0.5)`,
   };
 }
 
@@ -211,11 +211,11 @@ function _cachePalette(palette) {
 function clearCustomVars() {
   if (_themeStyleEl) { _themeStyleEl.textContent = ''; }
   // Also remove any leftover inline custom properties (legacy path)
-  const keys = ['--accent','--accent-text','--accent-hover','--accent-dim','--accent-glow',
-    '--bg-primary','--bg-secondary','--bg-tertiary','--bg-hover','--bg-active',
-    '--bg-input','--bg-card','--text-primary','--text-secondary','--text-muted',
-    '--text-link','--border','--border-light','--success','--danger','--warning',
-    '--led-on','--led-off','--led-glow'];
+  const keys = ['--accent', '--accent-text', '--accent-hover', '--accent-dim', '--accent-glow',
+    '--bg-primary', '--bg-secondary', '--bg-tertiary', '--bg-hover', '--bg-active',
+    '--bg-input', '--bg-card', '--text-primary', '--text-secondary', '--text-muted',
+    '--text-link', '--border', '--border-light', '--success', '--danger', '--warning',
+    '--led-on', '--led-off', '--led-glow'];
   keys.forEach(k => document.documentElement.style.removeProperty(k));
   scheduleColorSchemeSync();
 }
@@ -327,7 +327,7 @@ function _getRgbPalette(hue, vibrancy) {
 function startRgbCycle() {
   stopRgbCycle();
   const saved = JSON.parse(localStorage.getItem('haven_rgb_settings') || 'null');
-  let speed    = saved ? saved.speed    : 30;   // 1-100
+  let speed = saved ? saved.speed : 30;   // 1-100
   let vibrancy = saved ? saved.vibrancy : 75;   // 10-100
 
   // Full-UI RGB remains intact, but updates are quantized and adaptive.
@@ -411,13 +411,13 @@ function initRgbEditor() {
   const editor = document.getElementById('rgb-theme-editor');
   if (!editor) return;
 
-  const speedSlider    = document.getElementById('rgb-speed-slider');
+  const speedSlider = document.getElementById('rgb-speed-slider');
   const vibrancySlider = document.getElementById('rgb-vibrancy-slider');
   if (!speedSlider || !vibrancySlider) return;
 
   const saved = JSON.parse(localStorage.getItem('haven_rgb_settings') || 'null');
   if (saved) {
-    speedSlider.value    = saved.speed;
+    speedSlider.value = saved.speed;
     vibrancySlider.value = saved.vibrancy;
   }
 
@@ -463,7 +463,7 @@ function setColorBase(base) {
 // ════════════════════════════════════════════════════════════
 // EFFECT SPEED SLIDERS (per-effect independent speed control)
 // ════════════════════════════════════════════════════════════
-const DYNAMIC_THEMES = ['crt','ffx','ice','nord','darksouls','bloodborne','matrix','cyberpunk','lotr','eldenring'];
+const DYNAMIC_THEMES = ['crt', 'ffx', 'ice', 'nord', 'darksouls', 'bloodborne', 'matrix', 'cyberpunk', 'lotr', 'eldenring'];
 // Per-effect speed map: effectName → multiplier (1 = normal, >1 = faster)
 const _fxSpeedMap = {};
 // Global fallback (used when per-effect value not set)
@@ -663,7 +663,7 @@ function initSacredIntensityEditor() {
 // STACKABLE EFFECT LAYER SYSTEM
 // ═══════════════════════════════════════════════════════════
 const THEME_DEFAULT_FX = {
-  matrix: ['matrix','matrixbars'], fallout: ['fallout'], ffx: ['ffx'],
+  matrix: ['matrix', 'matrixbars'], fallout: ['fallout'], ffx: ['ffx'],
   ice: ['ice'], nord: ['nord'], darksouls: ['darksouls'], eldenring: ['eldenring'],
   bloodborne: ['bloodborne'], cyberpunk: ['cyberpunk'], lotr: ['lotr'], abyss: ['abyss'],
   scripture: ['scripture'], chapel: ['chapel'], gospel: ['gospel']
@@ -674,33 +674,33 @@ let _matrixCtx = null, _matrixRAF = null, _matrixDrops = [];
 let _emberCtx = null, _emberRAF = null, _embers = [];
 let _graceCtx = null, _graceRAF = null, _graceEmbers = [];
 let _snowCtx = null, _snowRAF = null, _snowflakes = [];
-let _scrambleTimer = null, _scrambleOriginal = 'HAVEN';
+let _scrambleTimer = null, _scrambleOriginal = 'RKLICK';
 let _scrambleFreq = 50;  // 5-100 slider value; lower = less frequent, higher = more
 let _scrambleTargets = [];  // tracked { el, original } for multi-element scramble
 
 // Layer definitions: each effect -> array of { id, parent, cls }
 const FX_LAYERS = {
-  crt:        [{ id: 'fx-crt-vignette', parent: '#fx-overlay', cls: 'fx-crt-vignette' },
-               { id: 'fx-crt-scanlines', parent: '#fx-overlay', cls: 'fx-crt-scanlines' }],
-  matrix:     [],  // digital rain handled entirely by JS canvas
+  crt: [{ id: 'fx-crt-vignette', parent: '#fx-overlay', cls: 'fx-crt-vignette' },
+  { id: 'fx-crt-scanlines', parent: '#fx-overlay', cls: 'fx-crt-scanlines' }],
+  matrix: [],  // digital rain handled entirely by JS canvas
   matrixbars: [{ id: 'fx-matrix-bars', parent: '.sidebar', cls: 'fx-matrix-bars' }],
-  fallout:    [{ id: 'fx-fallout-vignette', parent: '#fx-layers', cls: 'fx-fallout-vignette' }],
-  ffx:        [{ id: 'fx-ffx-water', parent: '.sidebar', cls: 'fx-ffx-water' },
-               { id: 'fx-ffx-wave', parent: '#fx-layers', cls: 'fx-ffx-wave' }],
-  ice:        [{ id: 'fx-ice-shimmer', parent: '#fx-layers', cls: 'fx-ice-shimmer' },
-               { id: 'fx-ice-icicle-ch', parent: '.channel-header', cls: 'fx-ice-icicle' },
-               { id: 'fx-ice-icicle-sb', parent: '.sidebar-header', cls: 'fx-ice-icicle-sb' }],
-  nord:       [],  // snowfall handled entirely by JS canvas
-  darksouls:  [{ id: 'fx-ds-fireline', parent: '#fx-layers', cls: 'fx-ds-fireline' },
-               { id: 'fx-ds-ambient', parent: '#fx-layers', cls: 'fx-ds-ambient' }],
-  eldenring:  [],  // golden grace handled by JS canvas
+  fallout: [{ id: 'fx-fallout-vignette', parent: '#fx-layers', cls: 'fx-fallout-vignette' }],
+  ffx: [{ id: 'fx-ffx-water', parent: '.sidebar', cls: 'fx-ffx-water' },
+  { id: 'fx-ffx-wave', parent: '#fx-layers', cls: 'fx-ffx-wave' }],
+  ice: [{ id: 'fx-ice-shimmer', parent: '#fx-layers', cls: 'fx-ice-shimmer' },
+  { id: 'fx-ice-icicle-ch', parent: '.channel-header', cls: 'fx-ice-icicle' },
+  { id: 'fx-ice-icicle-sb', parent: '.sidebar-header', cls: 'fx-ice-icicle-sb' }],
+  nord: [],  // snowfall handled entirely by JS canvas
+  darksouls: [{ id: 'fx-ds-fireline', parent: '#fx-layers', cls: 'fx-ds-fireline' },
+  { id: 'fx-ds-ambient', parent: '#fx-layers', cls: 'fx-ds-ambient' }],
+  eldenring: [],  // golden grace handled by JS canvas
   bloodborne: [{ id: 'fx-bb-vignette', parent: '#fx-layers', cls: 'fx-bb-vignette' }],
-  cyberpunk:  [],  // text-scramble handled entirely by JS
-  lotr:       [{ id: 'fx-lotr-candle', parent: '.sidebar', cls: 'fx-lotr-candle' }],
-  abyss:      [{ id: 'fx-abyss-vignette', parent: '#fx-layers', cls: 'fx-abyss-vignette' }],
-  scripture:  [{ id: 'fx-scripture-cross', parent: '.main', cls: 'fx-scripture-cross' }],
-  chapel:     [{ id: 'fx-chapel-glass', parent: '.main', cls: 'fx-chapel-glass' }],
-  gospel:     [{ id: 'fx-gospel-radiance', parent: '.main', cls: 'fx-gospel-radiance' }]
+  cyberpunk: [],  // text-scramble handled entirely by JS
+  lotr: [{ id: 'fx-lotr-candle', parent: '.sidebar', cls: 'fx-lotr-candle' }],
+  abyss: [{ id: 'fx-abyss-vignette', parent: '#fx-layers', cls: 'fx-abyss-vignette' }],
+  scripture: [{ id: 'fx-scripture-cross', parent: '.main', cls: 'fx-scripture-cross' }],
+  chapel: [{ id: 'fx-chapel-glass', parent: '.main', cls: 'fx-chapel-glass' }],
+  gospel: [{ id: 'fx-gospel-radiance', parent: '.main', cls: 'fx-gospel-radiance' }]
 };
 
 // CSS classes added to <html>
@@ -771,7 +771,7 @@ function _activateEffect(name) {
     const own = layer.parent === '#fx-layers' || layer.parent === '#fx-overlay';
     const parent = layer.parent === '#fx-layers' ? _ensureFxLayers()
       : layer.parent === '#fx-overlay' ? _ensureFxOverlay()
-      : document.querySelector(layer.parent);
+        : document.querySelector(layer.parent);
     if (!parent) return;
     // Ensure parent is positioned
     if (!own) {
@@ -1058,11 +1058,11 @@ function _applyCrtVignette(sliderVal) {
   //   min (0):  ~0% dark at center, ~10% dark at far edges
   //   max (100): ~15% dark at center, ~90% dark at far edges
   const t = sliderVal / 100;
-  const cen  = (t * 0.15).toFixed(3);            // 0.000 → 0.150
-  const mid1 = (0.02  + t * 0.28).toFixed(3);    // 0.020 → 0.300
-  const mid2 = (0.05  + t * 0.50).toFixed(3);    // 0.050 → 0.550
-  const mid3 = (0.08  + t * 0.67).toFixed(3);    // 0.080 → 0.750
-  const edge = (0.10  + t * 0.80).toFixed(3);    // 0.100 → 0.900
+  const cen = (t * 0.15).toFixed(3);            // 0.000 → 0.150
+  const mid1 = (0.02 + t * 0.28).toFixed(3);    // 0.020 → 0.300
+  const mid2 = (0.05 + t * 0.50).toFixed(3);    // 0.050 → 0.550
+  const mid3 = (0.08 + t * 0.67).toFixed(3);    // 0.080 → 0.750
+  const edge = (0.10 + t * 0.80).toFixed(3);    // 0.100 → 0.900
   el.style.background = `radial-gradient(ellipse 68% 64% at 50% 50%,
     rgba(0,0,0,${cen}) 0%,
     rgba(0,0,0,${cen}) 20%,
@@ -1542,7 +1542,7 @@ function _getStoredEffectMode() {
   try {
     const parsed = JSON.parse(stored);
     if (Array.isArray(parsed)) return parsed;
-  } catch(e) { /* not JSON: handled as the legacy single-effect value below */ }
+  } catch (e) { /* not JSON: handled as the legacy single-effect value below */ }
   // Legacy: single effect string from old system → convert to array
   if (typeof stored === 'string' && stored.length > 0 && stored !== 'auto' && stored !== 'none') {
     const arr = [stored];
@@ -1770,7 +1770,7 @@ function drawHueBar(ctx, w, h, selectedHue) {
 function drawTriangle(ctx, w, h, hue, selS, selV) {
   const pad = 8;
   const ax = w / 2, ay = pad;
-  const bx = pad,   by = h - pad;
+  const bx = pad, by = h - pad;
   const cx = w - pad, cy = h - pad;
 
   const pureRgb = hsvToRgb(hue, 1, 1);
@@ -1784,7 +1784,7 @@ function drawTriangle(ctx, w, h, hue, selS, selV) {
       const sum = u + v + ww;
       const nu = u / sum, nv = v / sum, nw = ww / sum;
       const i = (y * w + x) * 4;
-      img.data[i]     = nu * pureRgb[0] + nv * 255;
+      img.data[i] = nu * pureRgb[0] + nv * 255;
       img.data[i + 1] = nu * pureRgb[1] + nv * 255;
       img.data[i + 2] = nu * pureRgb[2] + nv * 255;
       img.data[i + 3] = 255;
@@ -1911,9 +1911,9 @@ function initThemeSwitcher(containerId, socket) {
   if (!container) return;
 
   const recoveryMode = _isHavenSafeMode() || _isThemeRecoveryPending();
-  const saved = recoveryMode ? 'haven' : (localStorage.getItem('haven_theme') || 'haven');
+  const saved = recoveryMode ? 'haven' : (localStorage.getItem('haven_theme') || 'rklick-dark');
   const customEditor = document.getElementById('custom-theme-editor');
-  const rgbEditor    = document.getElementById('rgb-theme-editor');
+  const rgbEditor = document.getElementById('rgb-theme-editor');
 
   // If custom was saved, apply vars immediately
   if (saved === 'custom') {

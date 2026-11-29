@@ -15,12 +15,11 @@
     "direction": "ltr"
   },
   "auth": {
-    "page_title": "Haven | Login",
-    "tagline": "Private chat, your rules",
+    "page_title": "RKlick Workspace | Sign In",
+    "tagline": "Enterprise Team Communication • Powered by RKlick",
     "tabs": {
-      "login": "Login",
+      "login": "Sign In",
       "register": "Register",
-      "sso": "Link Server"
     },
     "login": {
       "username_label": "Username",
@@ -191,9 +190,9 @@
     }
   },
   "app": {
-    "brand": "HAVEN",
+    "brand": "RKLICK",
     "sidebar": {
-      "servers": "Servers",
+      "servers": "Workspaces",
       "join_channel": "Join a Channel",
       "join_placeholder": "Enter code...",
       "join_btn": "Join",
@@ -995,14 +994,13 @@
     "muted_for": "You are muted for {{minutes}} more minute(s)"
   },
   "welcome": {
-    "title": "Welcome to Haven",
-    "subtitle": "Join a channel with a code from your friends,\nor create one if you're the admin."
+    "subtitle": "Select or join a channel to collaborate with your team,\nor create a new channel if you're an administrator."
   },
   "header": {
     "select_channel": "Select a channel",
     "mobile_menu": "Menu",
-    "mobile_servers": "Servers",
-    "mobile_add_server": "+ Add Server",
+    "mobile_servers": "Workspaces",
+    "mobile_add_server": "+ Add Workspace",
     "channel_code": "Channel code",
     "select_messages_to_move": "Select messages to move",
     "voice_active": "Voice Active",
@@ -3437,37 +3435,37 @@
       "go_btn": "Go to Recovery Settings"
     },
     "wizard": {
-      "title": "Welcome to Haven",
-      "subtitle": "Let's get your server ready. This only takes a minute.",
-      "step1_title": "Your Server",
+      "title": "Welcome to RKlick Workspace",
+      "subtitle": "Let's get your organization workspace ready. This only takes a minute.",
+      "step1_title": "Your Workspace",
       "step1_desc": "Everything is already running. Here's what was set up automatically:",
       "check_ssl": "SSL certificates generated (encrypted connections)",
       "check_db": "Database created",
       "check_keys": "Security keys generated",
       "check_admin": "Admin account created (that's you!)",
-      "server_name_label": "Your server name:",
-      "server_name_placeholder": "e.g. My Server, The Hideout",
-      "server_name_hint": "This is what your friends see in their server list.",
+      "server_name_label": "Your workspace name:",
+      "server_name_placeholder": "e.g. Acme Corp, Engineering",
+      "server_name_hint": "This is what your team sees in their workspace list.",
       "step2_title": "Create Your First Channel",
-      "step2_desc": "Channels are where conversations happen. Create one to get started.",
+      "step2_desc": "Channels are where team conversations happen. Create one to get started.",
       "channel_name_label": "Channel name:",
-      "channel_name_placeholder": "e.g. General, Gaming, Hangout",
+      "channel_name_placeholder": "e.g. General, Announcements, Engineering",
       "channel_name_hint": "You can create more channels later from the sidebar.",
       "channel_created": "Channel created!",
       "invite_code": "Invite code:",
       "copy_btn": "Copy",
-      "share_hint": "Share this code with friends so they can join this channel.",
-      "step3_title": "Internet Access",
-      "step3_desc": "Want friends outside your WiFi to connect? Let's check if your server is reachable from the internet.",
+      "share_hint": "Share this code with your team so they can join this channel.",
+      "step3_title": "Network Access",
+      "step3_desc": "Want team members outside your local network to connect? Let's check if your workspace is reachable.",
       "checking_port": "Checking port reachability...",
       "check_connection_btn": "Check My Connection",
-      "lan_only_hint": "<strong>LAN only?</strong> If your friends are on the same WiFi, you can skip this. It will work automatically.",
+      "lan_only_hint": "<strong>LAN only?</strong> If your team is on the same internal network, you can skip this. It will work automatically.",
       "step4_title": "You're All Set!",
-      "step4_desc": "Haven is running and ready for your friends.",
-      "check_configured": "Server configured",
+      "step4_desc": "RKlick Workspace is running and ready for your organization.",
+      "check_configured": "Workspace configured",
       "check_channel_created": "First channel created",
       "check_port_skipped": "Port check skipped",
-      "how_friends_join": "How friends join:",
+      "how_friends_join": "How team members join:",
       "step_browser": "They open {{url}} in their browser",
       "step_browser_prefix": "They open",
       "step_browser_suffix": "in their browser",

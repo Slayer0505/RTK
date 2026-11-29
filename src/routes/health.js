@@ -6,7 +6,7 @@ module.exports = function registerHealth({ app }) {
     res.set('Access-Control-Allow-Origin', '*');
     res.set('Cross-Origin-Resource-Policy', 'cross-origin');
     res.set('Vary', 'Origin');
-    let name = process.env.SERVER_NAME || 'Haven';
+    let name = process.env.SERVER_NAME || 'RKlick Workspace';
     let icon = null;
     let fingerprint = null;
     try {

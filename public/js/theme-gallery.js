@@ -127,7 +127,7 @@
   // Whether a card shows as chosen: the selected theme, or an add-on that is on.
   function isPressed(entry, activeTheme) {
     if (entry.kind === 'file' && entry.overlay) return entry.enabled;
-    return entry.id === (activeTheme || 'haven');
+    return entry.id === (activeTheme || 'rklick-dark');
   }
 
   function parsePublished(value) {
